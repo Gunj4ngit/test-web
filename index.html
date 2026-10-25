@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Threshold · Victoria Memorial | Immersive Scroll Portal</title>
+  <meta name="description" content="A scroll-controlled 3D journey through an architectural portal from the golden hour gardens of Victoria Memorial into its grand marble rotunda." />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="loading">
+  <!-- Loading Screen -->
+  <div id="loader" class="loader-overlay" aria-live="polite">
+    <div class="loader-content">
+      <div class="loader-monogram">
+        <svg viewBox="0 0 80 80" width="80" height="80" fill="none">
+          <circle cx="40" cy="40" r="38" stroke="rgba(212,175,55,0.3)" stroke-width="1.5" />
+          <circle cx="40" cy="40" r="30" stroke="rgba(212,175,55,0.7)" stroke-width="1" stroke-dasharray="6 4" class="spinning" />
+          <path d="M40 18 L48 35 L66 40 L48 45 L40 62 L32 45 L14 40 L32 35 Z" fill="rgba(212,175,55,0.9)" />
+        </svg>
+      </div>
+      <h2 class="loader-title">THRESHOLD</h2>
+      <p class="loader-subtitle">VICTORIA MEMORIAL · KOLKATA</p>
+      <div class="loader-bar-track">
+        <div id="loader-bar" class="loader-bar-fill"></div>
+      </div>
+      <span id="loader-text" class="loader-status">Awakening the looking glass...</span>
+    </div>
+  </div>
+
+  <!-- 3D Canvas -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- Warp / Dimension Shift Post Overlay -->
+  <div id="dimension-flash" class="dimension-flash" aria-hidden="true"></div>
+
+  <!-- Main UI Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <div class="brand-badge">
+        <span class="pulsing-portal-dot"></span>
+        <span class="brand-text">THRESHOLD EXP. 01</span>
+      </div>
+      <h1 class="portal-main-title">Victoria Memorial</h1>
+      <p class="portal-location-tag">22.5448° N, 88.3426° E · KOLKATA, INDIA</p>
+    </div>
+
+    <div class="header-right">
+      <!-- Realm Badge -->
+      <div id="realm-indicator" class="realm-badge">
+        <span class="realm-icon">✦</span>
+        <span id="realm-label" class="realm-name">GARDEN PROMENADE</span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="header-actions">
+        <button id="sound-btn" class="glass-btn icon-btn" title="Toggle Atmospheric Audio (Procedural Web Audio)" aria-label="Toggle Sound">
+          <span class="sound-waves">
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+          </span>
+          <span id="sound-status-label" class="btn-label">SOUND OFF</span>
+        </button>
+
+        <button id="freelook-btn" class="glass-btn icon-btn" title="Toggle 360° Free Look Mode" aria-label="Toggle Free Look">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <span class="btn-label">FREE LOOK</span>
+        </button>
+
+        <button id="lore-btn" class="glass-btn icon-btn" title="About Victoria Memorial & The Portal" aria-label="Show Lore">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span class="btn-label">STORY</span>
+        </button>
+
+        <button id="fullscreen-btn" class="glass-btn icon-btn" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Central Interaction Hint -->
+  <div id="interaction-hint" class="interaction-hint">
+    <div class="scroll-mouse-icon">
+      <div class="mouse-wheel"></div>
+    </div>
+    <span class="hint-text">SCROLL OR DRAG TO STEP THROUGH THE PORTAL</span>
+    <span class="hint-subtext">Move your cursor to glance around</span>
+  </div>
+
+  <!-- Bottom Timeline & Journey Scrub Controller -->
+  <footer class="journey-controller">
+    <div class="controller-card glass-panel">
+      <!-- Chapters / Landmarks -->
+      <div class="chapter-nav">
+        <button class="chapter-btn active" data-target="0.0">
+          <span class="ch-num">I</span>
+          <span class="ch-name">Lake Promenade</span>
+        </button>
+        <span class="ch-divider"></span>
+        <button class="chapter-btn" data-target="0.5">
+          <span class="ch-num">II</span>
+          <span class="ch-name">The Gilded Portal</span>
+        </button>
+        <span class="ch-divider"></span>
+        <button class="chapter-btn" data-target="1.0">
+          <span class="ch-num">III</span>
+          <span class="ch-name">Royal Rotunda</span>
+        </button>
+      </div>
+
+      <!-- Scrubber Track -->
+      <div class="scrub-container">
+        <span id="progress-percent" class="progress-display">00%</span>
+        <div id="scrub-track" class="scrub-track" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="scrub-fill" class="scrub-fill"></div>
+          <div id="scrub-handle" class="scrub-handle">
+            <div class="handle-pulse"></div>
+          </div>
+          <!-- Marker points -->
+          <div class="track-marker" style="left: 0%;" title="Promenade"></div>
+          <div class="track-marker threshold-marker" style="left: 50%;" title="The Threshold Crossing">
+            <span class="marker-dot"></span>
+          </div>
+          <div class="track-marker" style="left: 100%;" title="Interior Dome"></div>
+        </div>
+        <div class="nav-controls">
+          <button id="step-back-btn" class="nav-step-btn" title="Step backward" aria-label="Step backward">◀</button>
+          <button id="step-forward-btn" class="nav-step-btn" title="Step forward" aria-label="Step forward">▶</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lore / Story Modal -->
+  <div id="lore-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <div class="modal-badge">HISTORICAL ATLAS</div>
+        <button id="close-lore-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h2 class="modal-title">Victoria Memorial Hall</h2>
+        <p class="modal-tagline">The White Marble Crown of Kolkata (1906–1921)</p>
+        
+        <div class="modal-text-content">
+          <p>
+            Standing in the heart of Kolkata, West Bengal, the <strong>Victoria Memorial</strong> is one of the world's most magnificent testaments to Indo-Saracenic architectural heritage. Commissioned by Lord Curzon and designed by architect Sir William Emerson, this grand palace is built from the same pure white <em>Makrana marble</em> as the Taj Mahal.
+          </p>
+          <p>
+            Atop its 184-foot central dome stands the famous 16-foot bronze <strong>Angel of Victory</strong>, acting as a gilded weathercock that rotates with the breeze blowing across the Hooghly river.
+          </p>
+          <div class="modal-stats-grid">
+            <div class="stat-box">
+              <span class="stat-value">64 Acres</span>
+              <span class="stat-label">Royal Gardens & Ponds</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">184 ft</span>
+              <span class="stat-label">Marble Dome Height</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">Makrana</span>
+              <span class="stat-label">Pure White Marble</span>
+            </div>
+          </div>
+          <p>
+            <strong>The Portal Experience:</strong> Step across the reflection pool through the gilded neoclassical looking-glass archway. As the threshold shatters the boundary between dimensions, you are transported directly into the towering echoes of the Queen's Rotunda.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>

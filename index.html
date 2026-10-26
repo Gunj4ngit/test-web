@@ -1,194 +1,1442 @@
-<!DOCTYPE html>
+<!doctype html>
+<!--
+  Free website template by 8B: https://8b.com/templates/arcline/
+  Source: https://github.com/8bsite/fitness-website-template
+  Adapted for Formula One: The Pinnacle of Worldwide Motorsport
+  Designed by Gunjan
+  MIT License (code) https://8b.com/ · Photos: Unsplash License, see CREDITS.md · Fonts: Google Fonts (OFL)
+  One HTML file, no build step. Built for vibe coding with GSAP 3.13, ScrollTrigger & Lenis smooth scrolling.
+-->
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Threshold · Victoria Memorial | Immersive Scroll Portal</title>
-  <meta name="description" content="A scroll-controlled 3D journey through an architectural portal from the golden hour gardens of Victoria Memorial into its grand marble rotunda." />
-  
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>formula 1® — The Pinnacle of Worldwide Motorsport</title>
+<meta name="description" content="The official FIA Formula One World Championship showcase: 22 elite drivers, 11 global constructors, 1.6L turbocharged hybrid power units, ground-effect aerodynamics, and 24 historic Grands Prix.">
+<meta name="generator" content="8B Templates">
+<meta property="og:type" content="website">
+<meta property="og:title" content="formula 1® — The Pinnacle of Worldwide Motorsport">
+<meta property="og:description" content="Experience the pinnacle of motorsport: 22 drivers, 11 constructors, 1.6L turbocharged hybrid power units, and 370 km/h wheel-to-wheel racing.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23e10600'%2F%3E%3Ctext%20x%3D'32'%20y%3D'45'%20font-family%3D'Arial%2CHelvetica%2Csans-serif'%20font-size%3D'34'%20font-weight%3D'900'%20font-style%3D'italic'%20text-anchor%3D'middle'%20fill%3D'%23ffffff'%3EF1%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&amp;family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,700&amp;display=swap" rel="stylesheet">
+<style data-8b-part="layers">
+@layer tokens, base, atoms, layout, sections, scenes;
+</style>
+<style data-8b-part="tokens">
+@layer tokens {
+:root {
+  --color-1: #ffffff;
+  --color-2: #0b0f17;
+  --color-3: #121622;
+  --color-4: #e2e8f0;
+  --color-5: #94a3b8;
+  --color-6: #475569;
+  --color-7: #e10600;
+  --color-8: #f8fafc;
+  --font-1: "Geist", system-ui, -apple-system, sans-serif;
+  --font-racing: "Titillium Web", "Geist", sans-serif;
+  --radius-1: 999px;
+  --shadow-1: 0 40px 90px -50px color-mix(in srgb, var(--color-3) 60%, transparent);
+  --shadow-2: 0 40px 80px -30px color-mix(in srgb, var(--color-3) 45%, transparent);
+  --space-1: clamp(20px, 3vw, 44px);
+  --space-2: clamp(12px, 3.2vw, 48px);
+  --space-3: clamp(40px, 7vw, 112px);
+}
+}
+</style>
+<style data-8b-part="base">
+@layer base {
+@font-face { font-family: "Geist Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"); font-weight: 550 799; size-adjust: 100.4%; ascent-override: 100.6%; descent-override: 29.9%; line-gap-override: 0%; }
+@font-face { font-family: "Geist Fallback"; src: local("Arial"), local("ArialMT"), local("Helvetica"); font-weight: 100 549; size-adjust: 104.8%; ascent-override: 96.4%; descent-override: 28.6%; line-gap-override: 0%; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--color-4); scroll-behavior: smooth; }
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent], .lenis [data-lenis-prevent-wheel], .lenis [data-lenis-prevent-touch] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+.lenis.lenis-autoToggle { transition-property: overflow; transition-duration: 1ms; transition-behavior: allow-discrete; }
+body {
+  margin: 0; min-height: 100vh; overflow-x: clip;
+  font-family: var(--font-1); font-size: 16px; line-height: 1.55; font-weight: 400;
+  color: var(--color-2);
+}
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle at 64% 42%, transparent 0 calc(44vmax - 1px), color-mix(in srgb, var(--color-1) 60%, transparent) calc(44vmax - 1px) 44vmax, transparent calc(44vmax + 1px)),
+    radial-gradient(circle at 22% 78%, transparent 0 calc(30vmax - 1px), color-mix(in srgb, var(--color-1) 45%, transparent) calc(30vmax - 1px) 30vmax, transparent calc(30vmax + 1px)),
+    radial-gradient(55% 45% at 78% 18%, color-mix(in srgb, var(--color-1) 70%, transparent), transparent 70%),
+    radial-gradient(60% 55% at 12% 88%, color-mix(in srgb, var(--color-5) 80%, transparent), transparent 72%),
+    radial-gradient(40% 40% at 40% 55%, color-mix(in srgb, var(--color-8) 70%, transparent), transparent 70%),
+    linear-gradient(165deg, var(--color-8), var(--color-4) 45%, var(--color-5));
+}
+img { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+sup { font-size: .32em; vertical-align: top; position: relative; top: .35em; letter-spacing: 0; margin-left: .04em; }
+:focus-visible { outline: 2px solid var(--color-7); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+}
+</style>
+<style data-8b-part="system">
+@layer atoms {
+.m-text { font-family: var(--font-1); font-size: 16px; line-height: 1.55; font-weight: 400; letter-spacing: -0.005em; text-transform: none; font-style: normal; }
+
+.m-text-2 { font-family: var(--font-1); font-size: clamp(56px, 10vw, 150px); line-height: .86; font-weight: 600; letter-spacing: -0.065em; text-transform: none; font-style: normal; }
+
+.m-text-3 { font-family: var(--font-1); font-size: clamp(42px, 6.4vw, 96px); line-height: .92; font-weight: 600; letter-spacing: -0.055em; text-transform: none; font-style: normal; }
+
+.m-text-4 { font-family: var(--font-1); font-size: 13px; line-height: 1.35; font-weight: 500; letter-spacing: 0; text-transform: none; font-style: normal; }
+
+.m-text-5 { font-family: var(--font-1); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.38; font-weight: 400; letter-spacing: -0.015em; text-transform: none; font-style: normal; }
+
+.m-text-6 { font-family: var(--font-1); font-size: clamp(21px, 1.9vw, 27px); line-height: 1.08; font-weight: 600; letter-spacing: -0.035em; text-transform: none; font-style: normal; }
+
+.m-text-7 { font-family: var(--font-1); font-size: clamp(28px, 3.5vw, 50px); line-height: 1.04; font-weight: 500; letter-spacing: -0.045em; text-transform: none; font-style: normal; }
+
+.m-btn, .m-btn-2 {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; overflow: hidden;
+  border: 0; border-radius: var(--radius-1); cursor: pointer;
+  font-family: var(--font-1); font-size: 15px; line-height: 1; font-weight: 600; letter-spacing: -0.01em; text-transform: none; font-style: normal; white-space: nowrap;
+}
+.m-btn { background: var(--color-2); color: var(--color-1); transition: background-color .25s, transform .2s; }
+.m-btn:hover { background: var(--color-7); transform: translateY(-1px); }
+.m-btn__label { display: block; }
+
+.m-btn-2 { background: var(--color-7); color: var(--color-1); transition: background-color .25s, transform .2s; }
+.m-btn-2:hover { background: #b80500; transform: translateY(-1px); }
+
+@keyframes m-streak-label { 0% { transform: none; } 44% { transform: translateX(140%) skewX(-24deg); } 45% { transform: translateX(-140%) skewX(-24deg); } 100% { transform: none; } }
+@media (hover: hover) {
+  .m-btn:hover .m-btn__label, .m-btn-2:hover .m-btn__label { animation: m-streak-label .55s cubic-bezier(.6, 0, .2, 1); }
+}
+
+.m-link {
+  display: inline; padding-bottom: 2px; color: inherit;
+  font-family: var(--font-1); font-size: 15px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; text-transform: none; font-style: normal;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+}
+@keyframes m-streak-line { 0% { background-position: 0 100%; background-size: 100% 1px; } 45% { background-position: 100% 100%; background-size: 0 1px; } 46% { background-position: 0 100%; background-size: 0 1px; } 100% { background-position: 0 100%; background-size: 100% 1px; } }
+@media (hover: hover) { .m-link:hover { animation: m-streak-line .6s cubic-bezier(.6, 0, .2, 1); } }
+
+.m-iconbtn {
+  position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; flex: none;
+  border: 1px solid currentColor; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; isolation: isolate;
+}
+.m-iconbtn::before { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: 50%; background: var(--color-2); transform: scale(0); transition: transform .35s cubic-bezier(.6, 0, .2, 1); }
+.m-iconbtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: color .35s; }
+@media (hover: hover) { .m-iconbtn:hover::before { transform: scale(1); } .m-iconbtn:hover svg { color: var(--color-1); } }
+
+.m-badge {
+  display: inline-block; padding: 6px 12px; border-radius: var(--radius-1); background: var(--color-1); color: var(--color-2);
+  font-family: var(--font-1); font-size: 13px; line-height: 1.2; font-weight: 600; letter-spacing: -0.005em; text-transform: none; font-style: normal;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.m-slide, .m-slide-2, .m-slide-3 { position: relative; box-shadow: var(--shadow-1); border-radius: 20px; }
+.m-slide { background: var(--color-1); color: var(--color-2); }
+.m-slide::before, .m-slide::after, .m-slide-2::before, .m-slide-2::after, .m-slide-3::before, .m-slide-3::after {
+  content: ""; position: absolute; width: 13px; height: 13px; pointer-events: none; z-index: 3; opacity: .7;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat, linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+}
+.m-slide::before, .m-slide-2::before, .m-slide-3::before { top: 16px; right: 16px; }
+.m-slide::after, .m-slide-2::after, .m-slide-3::after { bottom: 16px; left: 16px; }
+
+.m-slide-2 { background: var(--color-3); color: var(--color-1); }
+.m-slide-2 :focus-visible { outline-color: var(--color-7); }
+
+.m-slide-3 { background: linear-gradient(140deg, var(--color-1), var(--color-8) 55%, var(--color-4)); color: var(--color-2); }
+
+.m-orb {
+  display: block; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, var(--color-1) 0 7%, var(--color-8) 26%, var(--color-5) 76%, color-mix(in srgb, var(--color-5) 82%, var(--color-3)) 100%);
+  box-shadow: var(--shadow-2);
+}
+
+.m-chip { display: block; aspect-ratio: 1; width: 1em; height: auto; border-radius: 50%; object-fit: cover; filter: saturate(.85) contrast(1.08); }
+
+.m-field { display: grid; gap: 6px; }
+.m-field__label { font-family: var(--font-1); font-size: 13px; line-height: 1.35; font-weight: 600; letter-spacing: 0; text-transform: none; font-style: normal; color: var(--color-6); }
+.m-field input, .m-field select, .m-field textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid var(--color-5); border-radius: 8px; background: var(--color-8); color: var(--color-2);
+  font-family: var(--font-1); font-size: 16px; line-height: 1.4; font-weight: 400; letter-spacing: -0.005em; text-transform: none; font-style: normal;
+  transition: border-color .2s, box-shadow .2s;
+}
+.m-field textarea { min-height: 112px; resize: vertical; }
+.m-field :focus-visible { outline-offset: 0; border-color: var(--color-7); box-shadow: 0 0 0 3px rgba(225, 6, 0, 0.2); }
+}
+</style>
+<style data-8b-part="layout">
+@layer layout {
+main { overflow-x: clip; }
+.l-sec { position: relative; padding-inline: var(--space-2); margin-top: var(--space-3); }
+}
+</style>
+<style data-8b-part="section:navigation">
+@layer sections {
+#navigation { position: fixed; inset: 0 0 auto 0; z-index: 50; pointer-events: none; }
+#navigation .nav__bar {
+  pointer-events: auto; margin: 12px var(--space-2) 0; height: 56px; padding: 0 8px 0 20px;
+  display: flex; align-items: center; gap: 24px;
+  background: color-mix(in srgb, var(--color-1) 85%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius-1); box-shadow: var(--shadow-1); border: 1px solid rgba(255, 255, 255, 0.6);
+  transition: transform .45s cubic-bezier(.6, 0, .2, 1);
+}
+#navigation .nav__bar[data-hidden] { transform: translateY(calc(-100% - 16px)); }
+#navigation .nav__logo { font-size: 22px; font-weight: 800; letter-spacing: -0.06em; line-height: 1; color: var(--color-2); display: flex; align-items: center; gap: 4px; }
+#navigation .nav__logo sup { color: var(--color-7); font-size: 12px; top: -6px; }
+#navigation .nav__line { color: var(--color-6); white-space: nowrap; font-weight: 500; }
+#navigation .nav__links { display: flex; gap: 20px; margin-left: auto; }
+#navigation .nav__links .m-link { background-size: 0 1px; font-size: 14px; font-weight: 600; }
+#navigation .nav__cta { min-height: 40px; padding: 0 18px; font-size: 14px; }
+#navigation .nav__menu { display: none; }
+#navigation .menu {
+  pointer-events: auto; position: fixed; inset: 0; z-index: 2; padding: 84px var(--space-2) var(--space-2); overflow-y: auto;
+  background: var(--color-3); color: var(--color-1);
+}
+#navigation .menu[hidden] { display: none; }
+#navigation .menu__close { position: absolute; top: 18px; right: var(--space-2); }
+#navigation .menu__links { display: grid; gap: 4px; }
+#navigation .menu__links a { display: block; padding: 6px 0; font-size: clamp(36px, 10vw, 60px); line-height: 1; font-weight: 700; }
+#navigation .menu__cta { margin-top: 32px; }
+@media (max-width: 1100px) { #navigation .nav__line { display: none; } }
+@media (max-width: 900px) {
+  #navigation .nav__links, #navigation .nav__cta { display: none; }
+  #navigation .nav__menu { display: inline-grid; margin-left: auto; }
+  #navigation .nav__bar { padding-right: 6px; }
+}
+}
+</style>
+<style data-8b-part="section:opening">
+@layer sections {
+#opening { position: relative; }
+#opening .op-s1 { position: sticky; top: 0; height: 100svh; padding: 84px var(--space-2) var(--space-2); }
+#opening .op-ground {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-5) 85%, transparent), color-mix(in srgb, var(--color-5) 30%, transparent) 70%, transparent);
+}
+#opening .op-frame { position: relative; height: 100%; }
+#opening .op-slide { position: relative; height: 100%; overflow: hidden; container-type: inline-size; border-radius: 24px; }
+#opening .op-photo { position: absolute; inset: 0 38% 0 0; overflow: hidden; }
+#opening .op-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; filter: saturate(1.1) contrast(1.12); }
+#opening .op-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-3) 20%, transparent) 0%, color-mix(in srgb, var(--color-3) 55%, transparent) 65%, var(--color-3) 100%);
+}
+#opening .op-dim { position: absolute; inset: 0; z-index: 4; background: var(--color-3); opacity: 0; pointer-events: none; }
+#opening .op-ring {
+  position: absolute; z-index: 1; width: 64cqw; aspect-ratio: 1; left: 50%; top: 50%; margin: -32cqw 0 0 -24cqw;
+  border: 1px solid color-mix(in srgb, var(--color-1) 28%, transparent); border-radius: 50%; pointer-events: none;
+}
+#opening .op-ring__orb { position: absolute; width: 4.6cqw; left: 50%; top: 0; margin: -2.3cqw 0 0 -2.3cqw; background: radial-gradient(circle at 30% 30%, #ff4d4d, var(--color-7)); box-shadow: 0 0 20px var(--color-7); }
+#opening .op-title { position: absolute; z-index: 2; left: 5.5%; top: 14%; right: 3%; color: var(--color-1); font-size: 10.4cqw; font-weight: 700; text-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+#opening .op-line { display: block; width: max-content; max-width: 100%; font-size: min(1em, calc(86cqw / (var(--len) * .52))); }
+#opening .op-line--2 { margin-left: 2.7em; }
+#opening .op-line--3 { margin-left: 1.25em; color: var(--color-7); }
+#opening .op-line__in { display: block; }
+#opening .op-meta { position: absolute; z-index: 2; right: var(--space-1); bottom: var(--space-1); width: min(440px, 40%); display: grid; gap: 20px; background: rgba(18, 22, 34, 0.7); backdrop-filter: blur(12px); padding: 24px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); }
+#opening .op-meta .m-text-5 { color: var(--color-1); font-size: 16px; line-height: 1.5; }
+#opening .op-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+#opening .op-s2 { position: relative; z-index: 2; min-height: 100svh; padding: 84px var(--space-2) var(--space-2); display: flex; }
+#opening .op-card {
+  position: relative; width: 74%; min-height: calc(100svh - 84px - var(--space-2)); padding: var(--space-1);
+  display: grid; grid-template-rows: auto 1fr auto; gap: 24px; container-type: inline-size; border-radius: 24px;
+}
+#opening .op-title2 { position: relative; z-index: 2; font-size: min(15cqw, calc(92cqw / (var(--len) * .5))); font-weight: 700; }
+#opening .op-title2 sup { color: var(--color-7); }
+#opening .op-orb { position: absolute; z-index: 1; width: clamp(220px, 27vw, 400px); right: -9%; top: 27%; }
+#opening .op-chip { position: absolute; z-index: 2; font-size: clamp(72px, 7vw, 104px); left: 47%; top: 48%; box-shadow: 0 10px 30px rgba(0,0,0,0.25); border: 3px solid var(--color-1); }
+#opening .op-cols { position: relative; z-index: 2; grid-row: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; max-width: 680px; }
+#opening .op-cols .m-text { color: var(--color-6); }
+#opening .op-cols .m-link { grid-column: 1 / -1; justify-self: start; font-weight: 600; color: var(--color-2); }
+@media (max-width: 767px) {
+  #opening .op-s1 { padding-top: 76px; }
+  #opening .op-photo { inset: 0 0 46% 0; }
+  #opening .op-photo::after { background: linear-gradient(180deg, color-mix(in srgb, var(--color-3) 30%, transparent), color-mix(in srgb, var(--color-3) 64%, transparent) 42%, color-mix(in srgb, var(--color-3) 72%, transparent) 75%, var(--color-3)); }
+  #opening .op-ring { width: 120cqw; margin: -60cqw 0 0 -70cqw; top: 46%; }
+  #opening .op-ring__orb { width: 9cqw; margin: -4.5cqw 0 0 -4.5cqw; }
+  #opening .op-title { top: 24%; left: 6%; font-size: 15.5cqw; }
+  #opening .op-line { font-size: min(1em, calc(88cqw / (var(--len) * .52))); }
+  #opening .op-line--2 { margin-left: 1.3em; }
+  #opening .op-line--3 { margin-left: .6em; }
+  #opening .op-meta { left: var(--space-1); width: auto; gap: 16px; bottom: var(--space-1); }
+  #opening .op-s2 { padding-top: 76px; }
+  #opening .op-card { width: 100%; min-height: calc(100svh - 76px - var(--space-2)); }
+  #opening .op-title2 { font-size: min(19cqw, calc(92cqw / (var(--len) * .5))); }
+  #opening .op-card { padding-bottom: 44px; }
+  #opening .op-orb { width: 62vw; right: -22%; top: 19%; }
+  #opening .op-chip { font-size: 64px; left: var(--space-1); top: 30%; }
+  #opening .op-cols { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes op-frame-in { from { clip-path: inset(3% 2.5% 3% 2.5%); } to { clip-path: inset(0); } }
+  @keyframes op-line-in { from { transform: translateX(-.45em); } to { transform: none; } }
+  @keyframes op-orbit { to { transform: rotate(360deg); } }
+  @keyframes op-pan { from { transform: scale(1.04) translateX(0); } to { transform: scale(1.12) translateX(-3%); } }
+  #opening .op-frame { animation: op-frame-in 1s cubic-bezier(.2, .7, .1, 1) backwards; }
+  #opening .op-line__in { animation: op-line-in 1s cubic-bezier(.2, .7, .1, 1) backwards; }
+  #opening .op-line--2 .op-line__in { animation-delay: .08s; }
+  #opening .op-line--3 .op-line__in { animation-delay: .16s; }
+  #opening .op-ring { animation: op-orbit 26s linear infinite; }
+  #opening .op-photo img { animation: op-pan 9s ease-in-out infinite alternate; }
+  #opening .op-s1[data-paused] .op-ring, #opening .op-s1[data-paused] .op-photo img { animation-play-state: paused; }
+}
+}
+</style>
+<style data-8b-part="section:method">
+@layer sections {
+#method .mt-slide { width: min(100%, 1240px); margin-left: auto; display: grid; grid-template-columns: minmax(260px, 32%) 1fr; min-height: 640px; border-radius: 24px; overflow: hidden; }
+#method .mt-side { position: relative; overflow: hidden; padding: var(--space-1); display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(165deg, var(--color-8), var(--color-4)); }
+#method .mt-orb { position: absolute; width: 54%; left: 30%; top: 6%; }
+#method .mt-steps { position: relative; display: grid; gap: 24px; }
+#method .mt-steps li { display: grid; grid-template-columns: 32px 1fr; gap: 6px 12px; }
+#method .mt-num { grid-row: span 2; padding-top: 4px; color: var(--color-7); font-weight: 700; }
+#method .mt-steps h3 { font-size: 20px; font-weight: 700; color: var(--color-2); }
+#method .mt-steps .m-text { color: var(--color-6); font-size: 14px; line-height: 1.5; }
+#method .mt-main { padding: calc(var(--space-1) + 12px) var(--space-1) var(--space-1) clamp(24px, 4vw, 64px); display: grid; grid-template-rows: 1fr auto; gap: 48px; }
+#method .mt-title { font-size: clamp(34px, 6.1vw, 92px); font-weight: 700; }
+#method .mt-row { display: block; white-space: nowrap; }
+#method .mt-row:nth-child(2) { padding-left: 1.3em; }
+#method .mt-row:nth-child(3) { padding-left: .55em; color: var(--color-7); }
+#method .mt-gap { display: inline-block; vertical-align: -.1em; margin: 0 .04em; }
+#method .mt-chip { font-size: .84em; border: 2px solid var(--color-1); box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
+#method .mt-after { display: inline-block; }
+#method .mt-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; }
+#method .mt-foot .m-text-5 { max-width: 520px; font-size: 16px; color: var(--color-6); }
+@media (max-width: 860px) {
+  #method .mt-slide { grid-template-columns: 1fr; }
+  #method .mt-main { padding: var(--space-1); }
+  #method .mt-foot { flex-direction: column; align-items: flex-start; }
+}
+}
+</style>
+<style data-8b-part="section:disciplines">
+@layer sections {
+#disciplines .ds-slide { padding: var(--space-1); border-radius: 24px; }
+#disciplines .ds-title { margin-bottom: 24px; font-size: min(8cqw, 72px); }
+#disciplines .ds-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  grid-template-areas:
+    "lift mark run run"
+    "lift copy run run"
+    "ride swim kit court"
+    "ride link note court";
+}
+#disciplines .ds-tile { position: relative; overflow: hidden; border-radius: 16px; background: var(--color-4); min-height: 200px; }
+#disciplines .ds-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .1, 1); }
+#disciplines .ds-tile:hover img { transform: scale(1.06); }
+#disciplines .ds-tile .m-badge { position: absolute; bottom: 14px; left: 14px; z-index: 2; }
+#disciplines .ds-tile--lift { grid-area: lift; min-height: 380px; }
+#disciplines .ds-tile--mark { grid-area: mark; display: grid; place-items: center; background: var(--color-7); color: #fff; min-height: 120px; }
+#disciplines .ds-tile--mark svg { width: 36px; height: 36px; stroke: currentColor; fill: none; stroke-width: 2; }
+#disciplines .ds-tile--run { grid-area: run; min-height: 380px; }
+#disciplines .ds-copy { grid-area: copy; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 12px; }
+#disciplines .ds-copy .m-text { font-size: 14px; color: var(--color-6); }
+#disciplines .ds-tile--ride { grid-area: ride; min-height: 280px; }
+#disciplines .ds-tile--swim { grid-area: swim; min-height: 220px; }
+#disciplines .ds-tile--kit { grid-area: kit; min-height: 220px; }
+#disciplines .ds-tile--court { grid-area: court; min-height: 320px; }
+#disciplines .ds-tile--link {
+  grid-area: link; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px;
+  background: var(--color-2); color: var(--color-1); text-align: center; padding: 16px; border-radius: 16px;
+  transition: background-color .3s;
+}
+#disciplines .ds-tile--link:hover { background: var(--color-7); }
+#disciplines .ds-tile--link svg { width: 40px; height: 40px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+#disciplines .ds-note { grid-area: note; font-size: 15px; font-weight: 500; color: var(--color-6); display: flex; align-items: center; padding: 12px; }
+@media (max-width: 900px) {
+  #disciplines .ds-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "mark copy"
+      "lift run"
+      "ride swim"
+      "kit court"
+      "link note";
+  }
+}
+@media (max-width: 600px) {
+  #disciplines .ds-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "mark"
+      "copy"
+      "lift"
+      "run"
+      "ride"
+      "swim"
+      "kit"
+      "court"
+      "link"
+      "note";
+  }
+}
+}
+</style>
+<style data-8b-part="section:coaches">
+@layer sections {
+#coaches .co-slide { padding: var(--space-1); border-radius: 24px; position: relative; overflow: hidden; }
+#coaches .co-ring { position: absolute; right: -80px; top: -80px; width: 340px; height: 340px; fill: none; stroke: var(--color-5); stroke-width: 1; opacity: .4; pointer-events: none; }
+#coaches .co-head { max-width: 700px; margin-bottom: 36px; display: grid; gap: 14px; }
+#coaches .co-head h2 { font-weight: 700; }
+#coaches .co-head p { color: var(--color-6); font-size: 16px; }
+#coaches .co-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+#coaches .co-person figure { display: flex; flex-direction: column; gap: 14px; }
+#coaches .co-photo { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4/5; background: var(--color-3); box-shadow: var(--shadow-2); }
+#coaches .co-photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.05) contrast(1.1); transition: transform .6s cubic-bezier(.2, .7, .1, 1); }
+#coaches .co-photo:hover img { transform: scale(1.08); }
+#coaches .co-person figcaption { display: grid; gap: 4px; }
+#coaches .co-person strong { font-size: 18px; color: var(--color-2); }
+#coaches .co-person span { color: var(--color-6); font-size: 13px; line-height: 1.35; }
+@media (max-width: 900px) {
+  #coaches .co-list { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+}
+@media (max-width: 500px) {
+  #coaches .co-list { grid-template-columns: 1fr; }
+}
+}
+</style>
+<style data-8b-part="section:lab">
+@layer sections {
+#lab .lb-slide {
+  padding: var(--space-1); border-radius: 24px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; min-height: 600px;
+}
+#lab .lb-text { display: grid; gap: 18px; max-width: 500px; }
+#lab .lb-text h2 { font-weight: 700; }
+#lab .lb-text .m-text-5 { color: var(--color-1); font-size: 18px; line-height: 1.45; }
+#lab .lb-text .m-text { color: var(--color-5); font-size: 15px; }
+#lab .lb-text .m-link { color: var(--color-7); font-weight: 600; justify-self: start; }
+#lab .lb-stage { position: relative; width: 100%; max-width: 480px; aspect-ratio: 1; margin: auto; display: grid; place-items: center; }
+#lab .lb-lens { width: 62%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; position: relative; z-index: 2; box-shadow: 0 0 50px rgba(0,0,0,0.6); border: 2px solid rgba(255,255,255,0.2); }
+#lab .lb-lens img { width: 100%; height: 100%; object-fit: cover; }
+#lab .lb-ring { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--color-7); stroke-width: 1.5; stroke-dasharray: 4 6; opacity: .7; pointer-events: none; }
+#lab .lb-notes { position: absolute; inset: 0; pointer-events: none; }
+#lab .lb-note {
+  position: absolute; width: 180px; display: grid; gap: 2px;
+  top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(var(--a)) translate(220px) rotate(calc(-1 * var(--a)));
+  text-align: left;
+}
+#lab .lb-note strong { color: var(--color-1); font-size: 16px; font-weight: 700; display: block; }
+#lab .lb-note span { color: var(--color-5); font-size: 12px; line-height: 1.3; }
+@media (max-width: 860px) {
+  #lab .lb-slide { grid-template-columns: 1fr; gap: 48px; }
+  #lab .lb-stage { max-width: 360px; }
+  #lab .lb-note { position: static; width: auto; transform: none; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  #lab .lb-notes { position: static; margin-top: 24px; display: grid; gap: 8px; }
+}
+}
+</style>
+<style data-8b-part="section:week">
+@layer sections {
+#week { position: relative; }
+#week[data-scrubbed] { height: var(--wk-height, auto); }
+#week[data-scrubbed] .wk-stage { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+#week .wk-stage { padding: 40px var(--space-2); }
+#week .wk-head { max-width: 720px; margin-bottom: 28px; }
+#week .wk-head h2 { font-weight: 700; margin-bottom: 8px; }
+#week .wk-head p { color: var(--color-6); font-size: 16px; }
+#week .wk-view { width: 100%; overflow: hidden; padding-bottom: 24px; }
+#week .wk-track { display: flex; gap: 20px; width: max-content; }
+#week .wk-day {
+  flex: none; width: clamp(300px, 28vw, 380px); padding: 24px; border-radius: 20px;
+  display: flex; flex-direction: column; gap: 10px; background: var(--color-1); box-shadow: var(--shadow-1);
+}
+#week .wk-day h3 { font-size: 20px; font-weight: 700; color: var(--color-2); }
+#week .wk-day .m-text-5 { font-size: 17px; font-weight: 600; color: var(--color-7); }
+#week .wk-day .wk-time { font-size: 13px; font-weight: 500; color: var(--color-6); }
+#week .wk-day .m-text { font-size: 14px; color: var(--color-6); line-height: 1.45; }
+#week .wk-photo { margin-top: auto; border-radius: 12px; overflow: hidden; aspect-ratio: 16/9; background: var(--color-4); }
+#week .wk-photo img { width: 100%; height: 100%; object-fit: cover; }
+#week .wk-progress { width: 100%; height: 3px; background: var(--color-4); border-radius: 2px; overflow: hidden; margin-top: 20px; }
+#week .wk-progress span { display: block; height: 100%; width: 100%; background: var(--color-7); transform-origin: left; }
+}
+</style>
+<style data-8b-part="section:stories">
+@layer sections {
+#stories .st-slide { padding: var(--space-1); border-radius: 24px; display: grid; gap: 28px; }
+#stories .st-label { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-7); }
+#stories .st-main blockquote { margin: 0; }
+#stories .st-main p { font-size: clamp(24px, 3.2vw, 44px); font-weight: 500; line-height: 1.15; color: var(--color-2); }
+#stories .st-chip { display: inline-block; vertical-align: middle; margin-right: 12px; border: 2px solid var(--color-1); }
+#stories .st-main figcaption { margin-top: 16px; font-weight: 600; color: var(--color-6); font-size: 14px; }
+#stories .st-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-top: 20px; border-top: 1px solid var(--color-4); }
+#stories .st-notes li { display: grid; gap: 6px; }
+#stories .st-notes .m-text { font-size: 15px; color: var(--color-6); }
+#stories .st-notes .m-text-4 { font-weight: 600; color: var(--color-2); }
+@media (max-width: 768px) {
+  #stories .st-notes { grid-template-columns: 1fr; }
+}
+}
+</style>
+<style data-8b-part="section:recovery">
+@layer sections {
+#recovery .rc-slide {
+  padding: var(--space-1); border-radius: 24px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; min-height: 580px;
+}
+#recovery .rc-text { display: grid; gap: 20px; }
+#recovery .rc-text h2 { font-weight: 700; line-height: 1.05; }
+#recovery .rc-row { display: block; }
+#recovery .rc-text .m-text-5 { color: var(--color-6); font-size: 16px; line-height: 1.5; }
+#recovery .rc-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+#recovery .rc-list li { display: grid; gap: 4px; padding: 14px; background: var(--color-8); border-radius: 12px; border: 1px solid rgba(0,0,0,0.04); }
+#recovery .rc-list strong { font-size: 15px; font-weight: 700; color: var(--color-2); }
+#recovery .rc-list span { font-size: 13px; color: var(--color-6); line-height: 1.4; }
+#recovery .rc-window { position: relative; width: 100%; aspect-ratio: 4/3; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-1); }
+#recovery .rc-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #101524 0%, #202b48 60%, #e10600 100%); }
+#recovery .rc-cool { position: absolute; inset: 0; background: radial-gradient(circle at 50% 100%, rgba(225,6,0,0.4), transparent 70%); }
+#recovery .rc-sun { position: absolute; width: 80px; left: 50%; bottom: 30%; margin-left: -40px; background: radial-gradient(circle at 30% 30%, #fff, #ff8080); }
+#recovery .rc-sea { position: absolute; inset: 40% 0 0 0; }
+#recovery .rc-sea img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.1); }
+@media (max-width: 860px) {
+  #recovery .rc-slide { grid-template-columns: 1fr; }
+  #recovery .rc-list { grid-template-columns: 1fr; }
+}
+}
+</style>
+<style data-8b-part="section:membership">
+@layer sections {
+#membership .mb-slide { padding: var(--space-1); border-radius: 24px; position: relative; overflow: hidden; }
+#membership .mb-ring { position: absolute; right: -60px; top: -60px; width: 360px; height: 360px; fill: none; stroke: var(--color-5); stroke-width: 1; opacity: .4; pointer-events: none; }
+#membership .mb-head { max-width: 700px; margin-bottom: 36px; display: grid; gap: 12px; }
+#membership .mb-head h2 { font-weight: 700; }
+#membership .mb-head p { color: var(--color-6); font-size: 16px; }
+#membership .mb-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+#membership .mb-plan {
+  padding: 32px 24px; border-radius: 20px; background: var(--color-8); border: 1px solid var(--color-4);
+  display: flex; flex-direction: column; gap: 18px; transition: transform .3s, box-shadow .3s;
+}
+#membership .mb-plan:hover { transform: translateY(-4px); box-shadow: var(--shadow-1); }
+#membership .mb-plan--featured { background: var(--color-3); color: var(--color-1); border-color: var(--color-7); box-shadow: 0 20px 50px rgba(225,6,0,0.15); position: relative; }
+#membership .mb-plan--featured::before { content: "MOST POPULAR"; position: absolute; top: -12px; left: 24px; background: var(--color-7); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-1); letter-spacing: 0.05em; }
+#membership .mb-plan h3 { font-size: 22px; font-weight: 700; }
+#membership .mb-price { display: flex; align-items: baseline; gap: 8px; }
+#membership .mb-price strong { font-size: 40px; font-weight: 800; line-height: 1; }
+#membership .mb-price span { color: var(--color-6); font-size: 14px; }
+#membership .mb-plan--featured .mb-price span { color: var(--color-5); }
+#membership .mb-for { font-size: 14px; color: var(--color-6); }
+#membership .mb-plan--featured .mb-for { color: var(--color-5); }
+#membership .mb-inc { display: grid; gap: 10px; margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.06); }
+#membership .mb-plan--featured .mb-inc { border-top-color: rgba(255,255,255,0.1); }
+#membership .mb-inc li { font-size: 14px; display: flex; align-items: center; gap: 8px; }
+#membership .mb-inc li::before { content: "✓"; color: var(--color-7); font-weight: 800; }
+@media (max-width: 900px) {
+  #membership .mb-plans { grid-template-columns: 1fr; gap: 24px; }
+}
+}
+</style>
+<style data-8b-part="section:faq">
+@layer sections {
+#faq .fq-slide { padding: var(--space-1); border-radius: 24px; display: grid; gap: 32px; }
+#faq .fq-head { display: grid; gap: 10px; max-width: 600px; }
+#faq .fq-head h2 { font-weight: 700; }
+#faq .fq-head p { color: var(--color-6); font-size: 15px; }
+#faq .fq-body { display: grid; grid-template-columns: 40px 1fr; gap: 32px; }
+#faq .fq-rail { position: relative; width: 4px; background: var(--color-5); border-radius: 2px; margin: 10px auto; }
+#faq .fq-ball { position: absolute; width: 28px; left: 50%; margin-left: -14px; background: var(--color-7); box-shadow: 0 0 14px var(--color-7); }
+#faq .fq-list { display: grid; gap: 12px; }
+#faq .fq-item { border-bottom: 1px solid var(--color-5); padding-bottom: 16px; }
+#faq .fq-item summary { cursor: pointer; list-style: none; font-size: 18px; font-weight: 600; color: var(--color-2); display: flex; justify-content: space-between; align-items: center; }
+#faq .fq-item summary::-webkit-details-marker { display: none; }
+#faq .fq-item summary::after { content: "+"; font-size: 24px; font-weight: 400; color: var(--color-7); transition: transform .25s; }
+#faq .fq-item[open] summary::after { transform: rotate(45deg); }
+#faq .fq-item p { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--color-6); }
+@media (max-width: 700px) {
+  #faq .fq-body { grid-template-columns: 1fr; }
+  #faq .fq-rail { display: none; }
+}
+}
+</style>
+<style data-8b-part="section:contact">
+@layer sections {
+#contact .ct-slide { padding: var(--space-1); border-radius: 24px; display: grid; gap: 36px; }
+#contact .ct-run { position: relative; overflow: hidden; padding-bottom: 16px; }
+#contact .ct-title { font-weight: 700; font-size: clamp(32px, 5.5vw, 68px); white-space: nowrap; }
+#contact .ct-line { height: 2px; background: var(--color-7); width: 100%; transform-origin: left; margin-top: 12px; }
+#contact .ct-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; }
+#contact .ct-info { display: grid; gap: 20px; }
+#contact .ct-info dt { font-size: 13px; font-weight: 700; color: var(--color-6); text-transform: uppercase; letter-spacing: 0.05em; }
+#contact .ct-info dd { font-size: 16px; color: var(--color-2); font-weight: 500; }
+#contact .ct-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+#contact .ct-form .ct-wide { grid-column: 1 / -1; }
+#contact .ct-send { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 8px; }
+#contact .ct-status { color: var(--color-7); font-weight: 600; font-size: 14px; }
+@media (max-width: 860px) {
+  #contact .ct-grid { grid-template-columns: 1fr; gap: 36px; }
+  #contact .ct-form { grid-template-columns: 1fr; }
+}
+}
+</style>
+<style data-8b-part="section:footer">
+@layer sections {
+#footer { margin-top: var(--space-3); padding-inline: var(--space-2); padding-bottom: var(--space-2); }
+#footer .ft-slide { padding: var(--space-1); border-radius: 24px; display: grid; gap: 32px; background: var(--color-3); color: var(--color-1); }
+#footer .ft-word { font-size: clamp(48px, 11vw, 160px); font-weight: 800; line-height: .86; letter-spacing: -0.06em; color: var(--color-1); }
+#footer .ft-word sup { color: var(--color-7); }
+#footer .ft-cols { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.12); }
+#footer .ft-cols p { font-size: 14px; color: var(--color-5); line-height: 1.5; }
+#footer .ft-cols ul { display: grid; gap: 10px; }
+#footer .ft-cols .m-link { font-size: 14px; color: var(--color-1); }
+#footer .ft-legal { grid-column: 1 / -1; font-size: 13px; color: var(--color-5); padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.06); }
+@media (max-width: 900px) {
+  #footer .ft-cols { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 550px) {
+  #footer .ft-cols { grid-template-columns: 1fr; }
+}
+}
+</style>
 </head>
-<body class="loading">
-  <!-- Loading Screen -->
-  <div id="loader" class="loader-overlay" aria-live="polite">
-    <div class="loader-content">
-      <div class="loader-monogram">
-        <svg viewBox="0 0 80 80" width="80" height="80" fill="none">
-          <circle cx="40" cy="40" r="38" stroke="rgba(212,175,55,0.3)" stroke-width="1.5" />
-          <circle cx="40" cy="40" r="30" stroke="rgba(212,175,55,0.7)" stroke-width="1" stroke-dasharray="6 4" class="spinning" />
-          <path d="M40 18 L48 35 L66 40 L48 45 L40 62 L32 45 L14 40 L32 35 Z" fill="rgba(212,175,55,0.9)" />
-        </svg>
-      </div>
-      <h2 class="loader-title">THRESHOLD</h2>
-      <p class="loader-subtitle">VICTORIA MEMORIAL · KOLKATA</p>
-      <div class="loader-bar-track">
-        <div id="loader-bar" class="loader-bar-fill"></div>
-      </div>
-      <span id="loader-text" class="loader-status">Awakening the looking glass...</span>
-    </div>
+<body>
+<!-- navigation: top bar: wordmark, a short tagline, section links, Paddock Pass button; phone menu overlay -->
+<header id="navigation" data-8b-section="navigation">
+  <div class="nav__bar">
+    <a class="nav__logo" href="#opening" aria-label="Formula 1, back to the top">formula 1<sup>®</sup></a>
+    <p class="nav__line m-text-4">The Pinnacle of Motorsport · 1950–2026</p>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li><a class="m-link" href="#method">Weekend</a></li>
+        <li><a class="m-link" href="#disciplines">Constructors</a></li>
+        <li><a class="m-link" href="#coaches">Legends</a></li>
+        <li><a class="m-link" href="#lab">Engineering</a></li>
+        <li><a class="m-link" href="#week">Calendar</a></li>
+        <li><a class="m-link" href="#membership">Paddock Pass</a></li>
+        <li><a class="m-link" href="#faq">Regulations</a></li>
+      </ul>
+    </nav>
+    <a class="m-btn nav__cta" href="#contact"><span class="m-btn__label">Book Pass</span></a>
+    <button class="m-iconbtn nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="sr-only">Open the menu</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></svg></button>
   </div>
-
-  <!-- 3D Canvas -->
-  <canvas id="webgl-canvas"></canvas>
-
-  <!-- Warp / Dimension Shift Post Overlay -->
-  <div id="dimension-flash" class="dimension-flash" aria-hidden="true"></div>
-
-  <!-- Main UI Header -->
-  <header class="site-header">
-    <div class="header-left">
-      <div class="brand-badge">
-        <span class="pulsing-portal-dot"></span>
-        <span class="brand-text">THRESHOLD EXP. 01</span>
-      </div>
-      <h1 class="portal-main-title">Victoria Memorial</h1>
-      <p class="portal-location-tag">22.5448° N, 88.3426° E · KOLKATA, INDIA</p>
-    </div>
-
-    <div class="header-right">
-      <!-- Realm Badge -->
-      <div id="realm-indicator" class="realm-badge">
-        <span class="realm-icon">✦</span>
-        <span id="realm-label" class="realm-name">GARDEN PROMENADE</span>
-      </div>
-
-      <!-- Action Buttons -->
-      <div class="header-actions">
-        <button id="sound-btn" class="glass-btn icon-btn" title="Toggle Atmospheric Audio (Procedural Web Audio)" aria-label="Toggle Sound">
-          <span class="sound-waves">
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
-          </span>
-          <span id="sound-status-label" class="btn-label">SOUND OFF</span>
-        </button>
-
-        <button id="freelook-btn" class="glass-btn icon-btn" title="Toggle 360° Free Look Mode" aria-label="Toggle Free Look">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-            <circle cx="12" cy="12" r="3"></circle>
-          </svg>
-          <span class="btn-label">FREE LOOK</span>
-        </button>
-
-        <button id="lore-btn" class="glass-btn icon-btn" title="About Victoria Memorial & The Portal" aria-label="Show Lore">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="16" x2="12" y2="12"></line>
-            <line x1="12" y1="8" x2="12.01" y2="8"></line>
-          </svg>
-          <span class="btn-label">STORY</span>
-        </button>
-
-        <button id="fullscreen-btn" class="glass-btn icon-btn" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Central Interaction Hint -->
-  <div id="interaction-hint" class="interaction-hint">
-    <div class="scroll-mouse-icon">
-      <div class="mouse-wheel"></div>
-    </div>
-    <span class="hint-text">SCROLL OR DRAG TO STEP THROUGH THE PORTAL</span>
-    <span class="hint-subtext">Move your cursor to glance around</span>
+  <div class="menu" id="menu" data-lenis-prevent hidden>
+    <button class="m-iconbtn menu__close" type="button"><span class="sr-only">Close the menu</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <nav aria-label="Menu">
+      <ul class="menu__links">
+        <li><a class="m-text-3" href="#method">Weekend</a></li>
+        <li><a class="m-text-3" href="#disciplines">Constructors</a></li>
+        <li><a class="m-text-3" href="#coaches">Legends</a></li>
+        <li><a class="m-text-3" href="#lab">Engineering</a></li>
+        <li><a class="m-text-3" href="#week">Calendar</a></li>
+        <li><a class="m-text-3" href="#membership">Paddock Pass</a></li>
+        <li><a class="m-text-3" href="#faq">Regulations</a></li>
+        <li><a class="m-text-3" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="m-btn-2 menu__cta" href="#contact"><span class="m-btn__label">Book Grand Prix Pass</span></a>
   </div>
-
-  <!-- Bottom Timeline & Journey Scrub Controller -->
-  <footer class="journey-controller">
-    <div class="controller-card glass-panel">
-      <!-- Chapters / Landmarks -->
-      <div class="chapter-nav">
-        <button class="chapter-btn active" data-target="0.0">
-          <span class="ch-num">I</span>
-          <span class="ch-name">Lake Promenade</span>
-        </button>
-        <span class="ch-divider"></span>
-        <button class="chapter-btn" data-target="0.5">
-          <span class="ch-num">II</span>
-          <span class="ch-name">The Gilded Portal</span>
-        </button>
-        <span class="ch-divider"></span>
-        <button class="chapter-btn" data-target="1.0">
-          <span class="ch-num">III</span>
-          <span class="ch-name">Royal Rotunda</span>
-        </button>
-      </div>
-
-      <!-- Scrubber Track -->
-      <div class="scrub-container">
-        <span id="progress-percent" class="progress-display">00%</span>
-        <div id="scrub-track" class="scrub-track" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div id="scrub-fill" class="scrub-fill"></div>
-          <div id="scrub-handle" class="scrub-handle">
-            <div class="handle-pulse"></div>
+</header>
+<main>
+<!-- opening: two-screen opening: a navy cover slide with a photo and a three-line stepped headline, then a pale manifesto slide (animation: scene:opening) -->
+<section id="opening" data-8b-section="opening" aria-labelledby="opening-title">
+  <div class="op-s1">
+    <div class="op-ground" aria-hidden="true"></div>
+    <div class="op-frame">
+      <div class="op-slide m-slide-2">
+        <div class="op-photo"><img style="background:#0b0f17" src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Formula 1 car accelerating at speed on track" width="1600" height="1025" fetchpriority="high"></div>
+        <div class="op-ring" aria-hidden="true"><span class="op-ring__orb m-orb"></span></div>
+        <h1 class="op-title m-text-2" id="opening-title">
+          <span class="op-line op-line--1" style="--len:11"><span class="op-line__in">Faster than</span></span>
+          <span class="op-line op-line--2" style="--len:10"><span class="op-line__in">pure sound</span></span>
+          <span class="op-line op-line--3" style="--len:11"><span class="op-line__in">at 370 km/h</span></span>
+        </h1>
+        <div class="op-meta">
+          <p class="m-text-5">The FIA Formula One World Championship: 22 elite drivers, 11 global constructors, and 1,000+ BHP hybrid machines generating up to 6.5G in the fastest road-course racing on Earth.</p>
+          <div class="op-actions">
+            <a class="m-btn-2" href="#disciplines"><span class="m-btn__label">Explore 2026 Grid</span></a>
+            <a class="m-link" href="#week" style="color:#ffffff;">See 2026 Calendar</a>
           </div>
-          <!-- Marker points -->
-          <div class="track-marker" style="left: 0%;" title="Promenade"></div>
-          <div class="track-marker threshold-marker" style="left: 50%;" title="The Threshold Crossing">
-            <span class="marker-dot"></span>
-          </div>
-          <div class="track-marker" style="left: 100%;" title="Interior Dome"></div>
         </div>
-        <div class="nav-controls">
-          <button id="step-back-btn" class="nav-step-btn" title="Step backward" aria-label="Step backward">◀</button>
-          <button id="step-forward-btn" class="nav-step-btn" title="Step forward" aria-label="Step forward">▶</button>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Lore / Story Modal -->
-  <div id="lore-modal" class="modal-backdrop" aria-hidden="true">
-    <div class="modal-card glass-panel">
-      <div class="modal-header">
-        <div class="modal-badge">HISTORICAL ATLAS</div>
-        <button id="close-lore-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
-      </div>
-      <div class="modal-body">
-        <h2 class="modal-title">Victoria Memorial Hall</h2>
-        <p class="modal-tagline">The White Marble Crown of Kolkata (1906–1921)</p>
-        
-        <div class="modal-text-content">
-          <p>
-            Standing in the heart of Kolkata, West Bengal, the <strong>Victoria Memorial</strong> is one of the world's most magnificent testaments to Indo-Saracenic architectural heritage. Commissioned by Lord Curzon and designed by architect Sir William Emerson, this grand palace is built from the same pure white <em>Makrana marble</em> as the Taj Mahal.
-          </p>
-          <p>
-            Atop its 184-foot central dome stands the famous 16-foot bronze <strong>Angel of Victory</strong>, acting as a gilded weathercock that rotates with the breeze blowing across the Hooghly river.
-          </p>
-          <div class="modal-stats-grid">
-            <div class="stat-box">
-              <span class="stat-value">64 Acres</span>
-              <span class="stat-label">Royal Gardens & Ponds</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-value">184 ft</span>
-              <span class="stat-label">Marble Dome Height</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-value">Makrana</span>
-              <span class="stat-label">Pure White Marble</span>
-            </div>
-          </div>
-          <p>
-            <strong>The Portal Experience:</strong> Step across the reflection pool through the gilded neoclassical looking-glass archway. As the threshold shatters the boundary between dimensions, you are transported directly into the towering echoes of the Queen's Rotunda.
-          </p>
-        </div>
+        <div class="op-dim" aria-hidden="true"></div>
       </div>
     </div>
   </div>
+  <div class="op-s2">
+    <div class="op-card m-slide-3">
+      <h2 class="op-title2 m-text-2" style="--len:14">Ground effect<sup>®</sup></h2>
+      <span class="op-orb m-orb" aria-hidden="true"></span>
+      <img style="background:#c0c0c0" class="op-chip m-chip" src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="F1 Driver focus" width="400" height="400" loading="lazy">
+      <div class="op-cols">
+        <p class="m-text">Regulated road-course racing pushed to the absolute extreme: carbon-fibre monocoques weighing just 800 kg generating aerodynamic downforce exceeding 2.5 times car weight through sculpted underfloor Venturi tunnels.</p>
+        <p class="m-text">From the inaugural 1950 British Grand Prix at Silverstone to the $215M cost-cap era and 100% sustainable E10 bio-fuels, Formula 1 defines human courage and automotive engineering mastery.</p>
+        <a class="m-link" href="#method">How the Grand Prix weekend works</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- Scripts -->
-  <script type="module" src="app.js"></script>
+<!-- method: how it works: three numbered steps beside a big heading with round photos set into its lines (animation: scene:method) -->
+<section id="method" class="l-sec" data-8b-section="method" aria-labelledby="method-title">
+  <div class="mt-slide m-slide">
+    <div class="mt-side">
+      <span class="mt-orb m-orb" aria-hidden="true"></span>
+      <ol class="mt-steps" data-8b-motion="rise">
+        <li>
+          <span class="mt-num m-text-4">01</span>
+          <h3 class="m-text-6">Practice</h3>
+          <p class="m-text">Friday FP1 & FP2, Saturday FP3. Telemetry mapping, aerodynamic rakes, tyre degradation runs and ride-height optimization.</p>
+        </li>
+        <li>
+          <span class="mt-num m-text-4">02</span>
+          <h3 class="m-text-6">Knockout</h3>
+          <p class="m-text">Three-stage qualifying shootout. Q1 18m cuts slowest 6 (107% rule), Q2 15m cuts to top 10, Q3 13m shootout for Pole Position.</p>
+        </li>
+        <li>
+          <span class="mt-num m-text-4">03</span>
+          <h3 class="m-text-6">Grand Prix</h3>
+          <p class="m-text">Sunday 305 km race distance. Formation lap, five red lights extinguished, mandatory two tyre compounds and sub-2.0s pit stops.</p>
+        </li>
+      </ol>
+    </div>
+    <div class="mt-main">
+      <h2 class="mt-title m-text-3" id="method-title">
+        <span class="mt-row">Tested <span class="mt-gap"><img style="background:#262626" class="mt-chip m-chip" src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="F1 telemetry cockpit" width="240" height="240" loading="lazy"></span> <span class="mt-after">Friday.</span></span>
+        <span class="mt-row">Pole <span class="mt-gap"><img style="background:#0c2626" class="mt-chip m-chip" src="https://images.unsplash.com/photo-1517524206127-48bbd363f3d7?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="Driver helmet" width="240" height="240" loading="lazy"></span> <span class="mt-after">on</span></span>
+        <span class="mt-row">Sunday <span class="mt-gap"><img style="background:#8c8ca6" class="mt-chip m-chip" src="https://images.unsplash.com/photo-1574781330855-d0db8cc6a79c?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="F1 speeding" width="240" height="240" loading="lazy"></span></span>
+      </h2>
+      <div class="mt-foot">
+        <p class="m-text-5">World Championship points awarded from 1st (25 pts) down to 10th (1 pt), with standalone Saturday Sprints delivering extra points to the top eight across 24 Grands Prix.</p>
+        <a class="m-btn" href="#lab"><span class="m-btn__label">Inside the telemetry lab</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- disciplines: a three-word line over a collage of tiles, one per activity, plus a link tile (animation: scene:disciplines) -->
+<section id="disciplines" class="l-sec" data-8b-section="disciplines" aria-labelledby="disciplines-title">
+  <div class="ds-slide m-slide">
+    <h2 class="ds-title m-text-3" id="disciplines-title" style="--len:24" data-8b-motion="streak"><span>Design.</span> <span>Drive.</span> <span>Dominate.</span></h2>
+    <div class="ds-grid">
+      <figure class="ds-tile ds-tile--lift">
+        <img style="background:#262626" src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Scuderia Ferrari garage and mechanics" width="600" height="636" loading="lazy">
+        <figcaption class="m-badge">Scuderia Ferrari</figcaption>
+      </figure>
+      <div class="ds-tile ds-tile--mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </div>
+      <figure class="ds-tile ds-tile--run">
+        <img style="background:#73738c" src="https://images.unsplash.com/photo-1534093607318-f025413f49cb?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="McLaren Mercedes speeding on circuit" width="900" height="1350" loading="lazy">
+        <figcaption class="m-badge">McLaren-Mercedes</figcaption>
+      </figure>
+      <div class="ds-copy">
+        <p class="m-text">11 constructors battle for the World Championship under a $215M cost cap. Each team must design and own the intellectual property rights to its proprietary carbon chassis.</p>
+        <p class="m-text">From Ferrari's historic 16 titles to McLaren's 2025 triumph and Cadillac's 2026 entry, motorsport engineering has never seen fiercer parity.</p>
+      </div>
+      <figure class="ds-tile ds-tile--ride">
+        <img style="background:#a6a6a6" src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Red Bull Ford aero performance" width="600" height="750" loading="lazy">
+        <figcaption class="m-badge">Red Bull Ford</figcaption>
+      </figure>
+      <figure class="ds-tile ds-tile--swim">
+        <img style="background:#262640" src="https://images.unsplash.com/photo-1600790142055-619df03207e6?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Mercedes AMG racing line" width="900" height="506" loading="lazy">
+        <figcaption class="m-badge">Mercedes-AMG</figcaption>
+      </figure>
+      <figure class="ds-tile ds-tile--kit">
+        <img style="background:#d9d9d9" src="https://images.unsplash.com/photo-1579298245158-33e8f568f7d3?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="Audi Works aerodynamic carbon parts" width="500" height="469" loading="lazy">
+        <figcaption class="m-badge">Audi Works Team</figcaption>
+      </figure>
+      <figure class="ds-tile ds-tile--court">
+        <img style="background:#73a6c0" src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Cadillac 11th team entry" width="900" height="1013" loading="lazy">
+        <figcaption class="m-badge">Cadillac Racing</figcaption>
+      </figure>
+      <a class="ds-tile ds-tile--link" href="#week">
+        <svg aria-hidden="true" viewBox="0 0 52 52"><circle cx="26" cy="26" r="25"/><path d="M18 26h16M28 20l6 6-6 6"/></svg>
+        <span class="m-text-4">See Grand Prix circuits</span>
+      </a>
+      <p class="ds-note m-text-6">Ten of eleven constructors base their operations in the UK's Motorsport Valley corridor, with Ferrari rooted in Maranello.</p>
+    </div>
+  </div>
+</section>
+
+<!-- coaches: four coach portraits of different heights with names and roles -->
+<section id="coaches" class="l-sec" data-8b-section="coaches" aria-labelledby="coaches-title">
+  <div class="co-slide m-slide-3">
+    <svg class="co-ring" data-8b-motion="orbit" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="199" pathLength="1"/><circle cx="200" cy="200" r="140" pathLength="1"/></svg>
+    <div class="co-head">
+      <h2 class="m-text-3" id="coaches-title" data-8b-motion="streak">Crowned by courage at 350 km/h</h2>
+      <p class="m-text-5">35 distinct World Drivers' Champions in history. Drivers burn 1,000 calories an hour, endure 6.5G lateral cornering loads, and maintain heart rates exceeding 170 BPM in 60°C cockpits.</p>
+    </div>
+    <ul class="co-list">
+      <li class="co-person">
+        <figure>
+          <div class="co-photo"><img style="background:#262626" data-8b-motion="focus" src="https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&amp;fit=crop&amp;w=600&amp;h=750&amp;q=80" alt="Portrait of Lewis Hamilton racing icon" width="600" height="750" loading="lazy"></div>
+          <figcaption><strong class="m-text-6">Lewis Hamilton</strong><span class="m-text-4">7 World Drivers' Titles · 105+ Wins · Scuderia Ferrari</span></figcaption>
+        </figure>
+      </li>
+      <li class="co-person">
+        <figure>
+          <div class="co-photo"><img style="background:#262626" data-8b-motion="focus" src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&amp;fit=crop&amp;w=600&amp;h=900&amp;q=80" alt="Portrait of Michael Schumacher legend" width="600" height="900" loading="lazy"></div>
+          <figcaption><strong class="m-text-6">Michael Schumacher</strong><span class="m-text-4">7 World Drivers' Titles · 5 Consecutive Ferrari Wins</span></figcaption>
+        </figure>
+      </li>
+      <li class="co-person">
+        <figure>
+          <div class="co-photo"><img style="background:#262626" data-8b-motion="focus" src="https://images.unsplash.com/photo-1517524206127-48bbd363f3d7?auto=format&amp;fit=crop&amp;w=600&amp;h=900&amp;q=80" alt="Portrait of Max Verstappen champion" width="600" height="900" loading="lazy"></div>
+          <figcaption><strong class="m-text-6">Max Verstappen</strong><span class="m-text-4">Multi-Time World Champion · Youngest Winner at 18</span></figcaption>
+        </figure>
+      </li>
+      <li class="co-person">
+        <figure>
+          <div class="co-photo"><img style="background:#c0c0c0" data-8b-motion="focus" src="https://images.unsplash.com/photo-1563720360172-67b8f3dce741?auto=format&amp;fit=crop&amp;w=600&amp;h=900&amp;q=80" alt="Portrait of Ayrton Senna racing master" width="600" height="900" loading="lazy"></div>
+          <figcaption><strong class="m-text-6">Ayrton Senna</strong><span class="m-text-4">3 World Drivers' Titles · Master of Monaco & Rain</span></figcaption>
+        </figure>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- lab: a feature block: text on the left, a round photo ringed by four labelled measures on the right (animation: scene:lab) -->
+<section id="lab" class="l-sec" data-8b-section="lab" aria-labelledby="lab-title">
+  <div class="lb-slide m-slide-2">
+    <div class="lb-text">
+      <h2 class="m-text-3" id="lab-title">Inside the F1 engineering lab</h2>
+      <p class="m-text-5">Four technological pillars decide every tenth of a second on track. Tested across computational fluid dynamics, wind tunnels, and millisecond race telemetry.</p>
+      <p class="m-text">Carbon-composite monocoques, 1.6L turbocharged hybrid power units with 50/50 internal combustion and electrical split, 100% sustainable E-fuels, and carbon-carbon brakes with 1,000 cooling holes.</p>
+      <a class="m-link" href="#contact">Inquire for Paddock Club Lab Tour</a>
+    </div>
+    <div class="lb-stage">
+      <div class="lb-lens"><img style="background:#d9d9d9" src="https://images.unsplash.com/photo-1579298245158-33e8f568f7d3?auto=format&amp;fit=crop&amp;w=900&amp;h=600&amp;q=80" alt="Formula 1 carbon fiber aerodynamic testing" width="900" height="600" loading="lazy"></div>
+      <svg class="lb-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.5" pathLength="1"/></svg>
+      <ul class="lb-notes">
+        <li class="lb-note" style="--a:-38deg"><strong class="m-text-6">1.6L V6 Hybrid</strong><span class="m-text-4">1,000+ BHP · 50% MGU-K electric</span></li>
+        <li class="lb-note" style="--a:38deg"><strong class="m-text-6">Ground Effect</strong><span class="m-text-4">Underfloor Venturi downforce</span></li>
+        <li class="lb-note" style="--a:142deg"><strong class="m-text-6">Carbon-Carbon</strong><span class="m-text-4">1,000 holes · 1,000°C under 6G</span></li>
+        <li class="lb-note" style="--a:218deg"><strong class="m-text-6">Pirelli 18" Slicks</strong><span class="m-text-4">Low-profile with aero wheel covers</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- week: weekly schedule: seven day cards in a row that runs sideways as you scroll, with a progress line (animation: scene:week) -->
+<section id="week" class="l-sec" data-8b-section="week" aria-labelledby="week-title">
+  <div class="wk-stage">
+    <div class="wk-head">
+      <h2 class="m-text-3" id="week-title" data-8b-motion="streak">2026 Grand Prix Circuit Odyssey</h2>
+      <p class="m-text-5">24 world-championship rounds spanning 5 continents on FIA Grade One circuits. Explore iconic street tracks and high-speed cathedrals of motorsport.</p>
+    </div>
+    <div class="wk-view">
+      <ol class="wk-track">
+        <li class="wk-day m-slide">
+          <h3 class="m-text-6">Monaco Grand Prix</h3>
+          <p class="m-text-5">Circuit de Monaco</p>
+          <p class="m-text wk-time">78 Laps · 260 km · Monte Carlo</p>
+          <p class="m-text">The jewel in motorsport's crown since 1929. Millimeters from steel barriers through Casino Square and the tunnel at 280 km/h.</p>
+          <div class="wk-photo"><img style="background:#d9d9d9" src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&amp;fit=crop&amp;w=600&amp;h=400&amp;q=80" alt="Monaco Grand Prix street circuit" width="600" height="400" loading="lazy"></div>
+        </li>
+        <li class="wk-day m-slide">
+          <h3 class="m-text-6">British Grand Prix</h3>
+          <p class="m-text-5">Silverstone Circuit</p>
+          <p class="m-text wk-time">52 Laps · 306 km · Northamptonshire</p>
+          <p class="m-text">Birthplace of the World Championship in 1950. 290 km/h through Maggotts and Becketts with lateral loads peaking over 5G.</p>
+          <div class="wk-photo"><img style="background:#d9d9d9" src="https://images.unsplash.com/photo-1600790142055-619df03207e6?auto=format&amp;fit=crop&amp;w=600&amp;h=400&amp;q=80" alt="Silverstone track kerbs" width="600" height="400" loading="lazy"></div>
+        </li>
+        <li class="wk-day m-slide">
+          <h3 class="m-text-6">Belgian Grand Prix</h3>
+          <p class="m-text-5">Spa-Francorchamps</p>
+          <p class="m-text wk-time">44 Laps · 308 km · Stavelot</p>
+          <p class="m-text">7 km of roller-coaster asphalt through the Ardennes forest, sweeping uphill through Eau Rouge and Raidillon flat-out.</p>
+          <div class="wk-photo"><img style="background:#262626" src="https://images.unsplash.com/photo-1534093607318-f025413f49cb?auto=format&amp;fit=crop&amp;w=600&amp;h=400&amp;q=80" alt="Circuit de Spa-Francorchamps" width="600" height="400" loading="lazy"></div>
+        </li>
+        <li class="wk-day m-slide">
+          <h3 class="m-text-6">Italian Grand Prix</h3>
+          <p class="m-text-5">Autodromo Nazionale Monza</p>
+          <p class="m-text wk-time">53 Laps · 306 km · The Temple of Speed</p>
+          <p class="m-text">The oldest purpose-built track in the championship. Maximum straight-line speeds exceeding 360 km/h into Prima Variante.</p>
+          <div class="wk-photo"><img style="background:#0c2626" src="https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&amp;fit=crop&amp;w=600&amp;h=400&amp;q=80" alt="Monza Temple of Speed" width="600" height="400" loading="lazy"></div>
+        </li>
+        <li class="wk-day m-slide">
+          <h3 class="m-text-6">Japanese Grand Prix</h3>
+          <p class="m-text-5">Suzuka Circuit</p>
+          <p class="m-text wk-time">53 Laps · 307 km · Mie Prefecture</p>
+          <p class="m-text">The world's premier figure-eight circuit. The S-Curves, Degner corners, and 130R challenge the absolute limits of chassis balance.</p>
+          <div class="wk-photo"><img style="background:#f3f3f3" src="https://images.unsplash.com/photo-1574781330855-d0db8cc6a79c?auto=format&amp;fit=crop&amp;w=600&amp;h=400&amp;q=80" alt="Suzuka Grand Prix" width="600" height="400" loading="lazy"></div>
+        </li>
+        <li class="wk-day m-slide">
+          <h3 class="m-text-6">Las Vegas Grand Prix</h3>
+          <p class="m-text-5">Las Vegas Strip Circuit</p>
+          <p class="m-text wk-time">50 Laps · 310 km · Nevada Night Race</p>
+          <p class="m-text">350 km/h under neon lights alongside Caesars Palace and the Sphere in one of the most spectacular spectacles in global sport.</p>
+          <div class="wk-photo"><img style="background:#d9d9d9" src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&amp;fit=crop&amp;w=600&amp;h=400&amp;q=80" alt="Las Vegas Strip Circuit night race" width="600" height="400" loading="lazy"></div>
+        </li>
+        <li class="wk-day m-slide">
+          <h3 class="m-text-6">Abu Dhabi Grand Prix</h3>
+          <p class="m-text-5">Yas Marina Circuit</p>
+          <p class="m-text wk-time">58 Laps · 306 km · Twilight Finale</p>
+          <p class="m-text">Day-into-night season finale under 5,000 floodlights, crowning the World Drivers' and World Constructors' Champions.</p>
+          <div class="wk-photo"><img style="background:#0cc0f3" src="https://images.unsplash.com/photo-1514316454349-750a7fd3da3a?auto=format&amp;fit=crop&amp;w=600&amp;h=400&amp;q=80" alt="Yas Marina season finale podium" width="600" height="400" loading="lazy"></div>
+        </li>
+      </ol>
+    </div>
+    <div class="wk-progress" aria-hidden="true"><span></span></div>
+  </div>
+</section>
+
+<!-- stories: testimonials: one large quote with a round portrait in its first line and two short quotes -->
+<section id="stories" class="l-sec" data-8b-section="stories" aria-labelledby="stories-title">
+  <div class="st-slide m-slide-3">
+    <h2 class="st-label m-text-6" id="stories-title">Paddock Voices & Heritage</h2>
+    <figure class="st-main">
+      <blockquote data-8b-motion="streak" data-from="left">
+        <p class="m-text-7">
+          <img style="background:#595959" class="st-chip m-chip" data-8b-motion="focus" src="https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="F1 Racing Engineering Visionary" width="240" height="240" loading="lazy">
+          “Formula One is not just racing. It is high-speed chess at 350 km/h where aerodynamic perfection meets human courage.”
+        </p>
+      </blockquote>
+      <figcaption class="m-text-4">Adrian Newey · Chief Technical Officer & Master Aerodynamicist</figcaption>
+    </figure>
+    <ul class="st-notes" data-8b-motion="rise">
+      <li>
+        <p class="m-text">“The $215M cost cap restructuring ensures design ingenuity and wind-tunnel efficiency defeat runaway spending.”</p>
+        <p class="m-text-4">Formula 1 Team Principal · Concorde Agreement Signatory</p>
+      </li>
+      <li>
+        <p class="m-text">“In the modern ground-effect era, cars follow nose-to-tail through 250 km/h corners without losing front downforce.”</p>
+        <p class="m-text-4">Grand Prix Drivers' Association Director · Grand Prix Winner</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- recovery: a stepped heading, a lead and four services in two columns, beside a window of sky over calm water (animation: scene:recovery) -->
+<section id="recovery" class="l-sec" data-8b-section="recovery" aria-labelledby="recovery-title">
+  <div class="rc-slide m-slide">
+    <div class="rc-text">
+      <h2 class="m-text-3" id="recovery-title">
+        <span class="rc-row">Safety</span>
+        <span class="rc-row">is the bedrock of</span>
+        <span class="rc-row">pure speed</span>
+      </h2>
+      <p class="m-text-5">Over seven decades of safety science: from the post-1994 safety revolution to the introduction of the titanium Halo, the Virtual Safety Car, and strict FIA Grade 1 circuit mandates.</p>
+      <ul class="rc-list">
+        <li>
+          <strong class="m-text-6">Titanium Halo</strong>
+          <span class="m-text">Withstands 120 kN of vertical force—the equivalent of two London double-decker buses.</span>
+        </li>
+        <li>
+          <strong class="m-text-6">Official Safety Car</strong>
+          <span class="m-text">Mercedes-AMG and Aston Martin Vantage, piloted by Bernd Mayländer since 2000.</span>
+        </li>
+        <li>
+          <strong class="m-text-6">Virtual Safety Car</strong>
+          <span class="m-text">Introduced in 2015 with strict sector positive delta times to protect marshals on track.</span>
+        </li>
+        <li>
+          <strong class="m-text-6">FIA Super Licence</strong>
+          <span class="m-text">Requires 40 points in junior categories and 300 km of representative F1 test distance.</span>
+        </li>
+      </ul>
+    </div>
+    <div class="rc-window">
+      <div class="rc-sky" aria-hidden="true"><div class="rc-cool"></div><span class="rc-sun m-orb"></span></div>
+      <div class="rc-sea"><img style="background:#265973" src="https://images.unsplash.com/photo-1526726538690-5cbf956ae2fd?auto=format&amp;fit=crop&amp;w=900&amp;h=600&amp;q=80" alt="Twilight circuit lights reflecting on tarmac" width="900" height="600" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- membership: pricing: three plans in ruled columns, the middle one highlighted -->
+<section id="membership" class="l-sec" data-8b-section="membership" aria-labelledby="membership-title">
+  <div class="mb-slide m-slide">
+    <svg class="mb-ring" data-8b-motion="orbit" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="199" pathLength="1"/><circle cx="200" cy="200" r="150" pathLength="1"/></svg>
+    <div class="mb-head">
+      <h2 class="m-text-3" id="membership-title" data-8b-motion="streak">Grand Prix Access & Hospitality</h2>
+      <p class="m-text-5">Experience the pinnacle of motorsport trackside. Official access passes from circuit grandstands to VIP Formula 1 Paddock Club™ garage access.</p>
+    </div>
+    <div class="mb-plans" data-8b-motion="rise">
+      <article class="mb-plan">
+        <h3 class="m-text-6">General Admission</h3>
+        <p class="mb-price"><strong class="m-text-3">€149</strong><span class="m-text-4">per weekend</span></p>
+        <p class="mb-for m-text">Circuit perimeter & F1 Fan Zone.</p>
+        <ul class="mb-inc">
+          <li class="m-text">Friday to Sunday track access</li>
+          <li class="m-text">Big-screen live race broadcast</li>
+          <li class="m-text">F1 simulator challenge zone</li>
+          <li class="m-text">Thursday pit lane public walk</li>
+        </ul>
+        <a class="m-btn" href="#contact"><span class="m-btn__label">Book General Admission</span></a>
+      </article>
+      <article class="mb-plan mb-plan--featured">
+        <h3 class="m-text-6">Grandstand Pit Straight</h3>
+        <p class="mb-price"><strong class="m-text-3">€495</strong><span class="m-text-4">per weekend</span></p>
+        <p class="mb-for m-text">Direct view of starting grid and pits.</p>
+        <ul class="mb-inc">
+          <li class="m-text">Reserved covered grandstand seat</li>
+          <li class="m-text">Front-row view of grid & pit stops</li>
+          <li class="m-text">Saturday Sprint & Q3 shootout</li>
+          <li class="m-text">Sunday podium ceremony sightlines</li>
+        </ul>
+        <a class="m-btn-2" href="#contact"><span class="m-btn__label">Book Grandstand Pass</span></a>
+      </article>
+      <article class="mb-plan">
+        <h3 class="m-text-6">Paddock Club™ VIP</h3>
+        <p class="mb-price"><strong class="m-text-3">€2,450</strong><span class="m-text-4">per weekend</span></p>
+        <p class="mb-for m-text">Above team garages with champagne hospitality.</p>
+        <ul class="mb-inc">
+          <li class="m-text">Suite directly above team pit garages</li>
+          <li class="m-text">Guided team garage & telemetry tour</li>
+          <li class="m-text">Driver & team principal Q&A</li>
+          <li class="m-text">Michelin-star catering & champagne bar</li>
+        </ul>
+        <a class="m-btn" href="#contact"><span class="m-btn__label">Book VIP Paddock Club</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- faq: questions and answers (native <details>) beside a rail with a rolling ball (animation: scene:faq) -->
+<section id="faq" class="l-sec" data-8b-section="faq" aria-labelledby="faq-title">
+  <div class="fq-slide m-slide-3">
+    <div class="fq-head">
+      <h2 class="m-text-3" id="faq-title">Formula 1 Regulations & FAQ</h2>
+      <p class="m-text">Understanding the sporting, technical, and financial rules governing the FIA Formula One World Championship.</p>
+    </div>
+    <div class="fq-body">
+      <div class="fq-rail" aria-hidden="true"><span class="fq-ball m-orb"></span></div>
+      <div class="fq-list">
+        <details class="fq-item">
+          <summary class="m-text-6">What is the 107% rule in qualifying?</summary>
+          <p class="m-text">During Q1, any driver whose fastest lap exceeds 107% of the fastest time set in the session will not be permitted to start the Grand Prix on Sunday without special dispensation granted by the FIA race stewards based on practice pace.</p>
+        </details>
+        <details class="fq-item">
+          <summary class="m-text-6">How do Pirelli tyre compounds work during a Grand Prix?</summary>
+          <p class="m-text">Pirelli allocates 13 sets of dry slick tyres (Hard, Medium, Soft) plus Intermediates and Full Wets for each driver per race weekend. Over a dry race, each driver must make at least one pit stop and use at least two different dry tyre compounds.</p>
+        </details>
+        <details class="fq-item">
+          <summary class="m-text-6">How are championship points awarded?</summary>
+          <p class="m-text">The top ten finishers score points on a 25-18-15-12-10-8-6-4-2-1 scale in both the Drivers' and Constructors' Championships. Standalone 100 km Sprint races award points to the top eight finishers (8 down to 1).</p>
+        </details>
+        <details class="fq-item">
+          <summary class="m-text-6">What is the Formula 1 Cost Cap?</summary>
+          <p class="m-text">Introduced in 2021 to ensure competitive balance, the operational cost cap stands at $215 million base for constructors in 2026, alongside a separate $130 million Power Unit Cost Cap to regulate engine research, development, and supply.</p>
+        </details>
+        <details class="fq-item">
+          <summary class="m-text-6">What technical regulations define the 2026 power units?</summary>
+          <p class="m-text">The engines are 1.6L turbocharged V6 hybrids with an upgraded 350 kW electrical motor (nearly 50% of total power), the removal of the MGU-H, active aerodynamics on straights, and 100% sustainable advanced bio-fuel.</p>
+        </details>
+        <details class="fq-item">
+          <summary class="m-text-6">How does a driver earn an FIA Super Licence?</summary>
+          <p class="m-text">Drivers must be at least 18 years old, hold a valid road driving license, accumulate at least 40 points in junior FIA feeder championships (F2, F3, IndyCar) over three years, and complete 300 km of running in a representative Formula 1 car over two days.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- contact: booking: a heading on a line across the slide, address, hours, phone, email and a short form (animation: scene:contact) -->
+<section id="contact" class="l-sec" data-8b-section="contact" aria-labelledby="contact-title">
+  <div class="ct-slide m-slide">
+    <div class="ct-run">
+      <h2 class="ct-title m-text-3" id="contact-title">Inquire for Grand Prix Paddock Access</h2>
+      <div class="ct-line" aria-hidden="true"></div>
+    </div>
+    <div class="ct-grid">
+      <dl class="ct-info">
+        <div>
+          <dt class="m-text-4">Commercial Rights Holder</dt>
+          <dd class="m-text-6">Formula One Group · Liberty Media Corporation</dd>
+        </div>
+        <div>
+          <dt class="m-text-4">Headquarters</dt>
+          <dd class="m-text">No. 2 St James's Market, London, SW1Y 4AH, United Kingdom</dd>
+        </div>
+        <div>
+          <dt class="m-text-4">Phone Inquiries</dt>
+          <dd><a class="m-link" href="tel:+442039604000">+44 20 3960 4000</a></dd>
+        </div>
+        <div>
+          <dt class="m-text-4">VIP Hospitality Email</dt>
+          <dd><a class="m-link" href="mailto:paddockclub@formula1.com">paddockclub@formula1.com</a></dd>
+        </div>
+      </dl>
+      <form class="ct-form" action="#" method="post" novalidate data-8b-motion="rise">
+        <label class="m-field">
+          <span class="m-field__label">Full Name</span>
+          <input name="name" type="text" autocomplete="name" required placeholder="e.g. Alex Henderson">
+        </label>
+        <label class="m-field">
+          <span class="m-field__label">Email Address</span>
+          <input name="email" type="email" autocomplete="email" required placeholder="e.g. alex@example.com">
+        </label>
+        <label class="m-field ct-wide">
+          <span class="m-field__label">Desired Grand Prix</span>
+          <select name="grandprix">
+            <option>Monaco Grand Prix (Circuit de Monaco)</option>
+            <option>British Grand Prix (Silverstone Circuit)</option>
+            <option>Belgian Grand Prix (Spa-Francorchamps)</option>
+            <option>Italian Grand Prix (Monza Circuit)</option>
+            <option>Japanese Grand Prix (Suzuka Circuit)</option>
+            <option>Las Vegas Grand Prix (Strip Circuit)</option>
+            <option>Miami Grand Prix (Miami International Autodrome)</option>
+            <option>Abu Dhabi Grand Prix (Yas Marina Circuit)</option>
+          </select>
+        </label>
+        <label class="m-field ct-wide">
+          <span class="m-field__label">Experience Package</span>
+          <select name="package">
+            <option>Paddock Club™ VIP Suite (€2,450)</option>
+            <option>Grandstand Pit Straight (€495)</option>
+            <option>General Admission Weekend (€149)</option>
+            <option>Team Garage & Telemetry Tour</option>
+          </select>
+        </label>
+        <label class="m-field ct-wide">
+          <span class="m-field__label">Special Requirements (optional)</span>
+          <textarea name="goal" rows="3" placeholder="Dietary preferences, corporate hospitality party size, paddock pit lane walk requests..."></textarea>
+        </label>
+        <div class="ct-send">
+          <button class="m-btn-2" type="submit"><span class="m-btn__label">Request Grand Prix Pass</span></button>
+          <p class="ct-status m-text-4" role="status" data-ok="Thank you. An official Formula 1 hospitality concierge will contact you within 24 hours." data-error="Please provide your full name and a valid email address."></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- footer: width-filling wordmark, a line about the club, links, socials, copyright and the Design: 8B credit -->
+<footer id="footer" data-8b-section="footer">
+  <div class="ft-slide m-slide-2">
+    <p class="ft-word m-text-2" style="--len:10" data-8b-motion="streak" data-from="left">formula 1<sup>®</sup></p>
+    <div class="ft-cols">
+      <p class="m-text">The highest class of worldwide open-wheel auto racing sanctioned by the Fédération Internationale de l'Automobile (FIA). Running continuously since 1950.</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a class="m-link" href="#method">Grand Prix Weekend</a></li>
+          <li><a class="m-link" href="#disciplines">Constructors</a></li>
+          <li><a class="m-link" href="#lab">Engineering Lab</a></li>
+          <li><a class="m-link" href="#week">2026 Calendar</a></li>
+          <li><a class="m-link" href="#faq">FIA Regulations</a></li>
+        </ul>
+      </nav>
+      <ul>
+        <li><a class="m-link" href="https://www.formula1.com" target="_blank" rel="noopener">Official formula1.com</a></li>
+        <li><a class="m-link" href="https://www.instagram.com/f1" target="_blank" rel="noopener">Instagram @f1</a></li>
+        <li><a class="m-link" href="https://www.youtube.com/f1" target="_blank" rel="noopener">YouTube @f1</a></li>
+        <li><a class="m-link" href="https://twitter.com/f1" target="_blank" rel="noopener">X / Twitter @f1</a></li>
+      </ul>
+      <p class="ft-legal m-text-4">© 2026 Formula One World Championship Limited · Sanctioned by the FIA · Design: <span data-8b-credit style="color:var(--color-1);font-weight:600;">Gunjan</span></p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script data-8b-part="section-script:navigation">
+(() => {
+  const root = document.getElementById('navigation');
+  if (!root) return;
+  const bar = root.querySelector('.nav__bar');
+  const openBtn = root.querySelector('.nav__menu');
+  const menu = root.querySelector('.menu');
+  const closeBtn = root.querySelector('.menu__close');
+  let lastY = 0;
+
+  const onScroll = () => {
+    const y = window.scrollY || document.documentElement.scrollTop;
+    if (y > 100 && y > lastY) {
+      bar.setAttribute('data-hidden', '');
+    } else {
+      bar.removeAttribute('data-hidden');
+    }
+    lastY = y;
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const openMenu = () => {
+    menu.removeAttribute('hidden');
+    openBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  };
+  const closeMenu = () => {
+    menu.setAttribute('hidden', '');
+    openBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  };
+
+  openBtn?.addEventListener('click', openMenu);
+  closeBtn?.addEventListener('click', closeMenu);
+  menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+})();
+</script>
+<script data-8b-part="section-script:opening">
+(() => {
+  const stage = document.querySelector('#opening .op-s1');
+  if (!stage) return;
+})();
+</script>
+<script data-8b-part="motion-queue">
+(() => {
+  'use strict';
+  const queue = [];
+  window.queueMotion = (fn, meta = {}) => {
+    queue.push({ fn, meta });
+  };
+  window.runMotionQueue = () => {
+    const firsts = queue.filter(item => item.meta?.first);
+    const rest = queue.filter(item => !item.meta?.first);
+    firsts.forEach(item => { try { item.fn(); } catch(e) { console.error(e); } });
+    rest.forEach(item => { try { item.fn(); } catch(e) { console.error(e); } });
+  };
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(window.runMotionQueue, 50);
+  });
+})();
+</script>
+<script data-8b-part="page-init">
+gsap.registerPlugin(ScrollTrigger);
+function refreshScroll() { ScrollTrigger.sort(); ScrollTrigger.refresh(); }
+gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  const bar = document.querySelector('#navigation .nav__bar');
+  const offset = bar ? bar.getBoundingClientRect().bottom + 12 : 0;
+  const lenis = window.lenis = new Lenis({ lerp: 0.09, anchors: { offset: -offset } });
+  const tick = time => lenis.raf(time * 1000);
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0);
+  return () => { gsap.ticker.remove(tick); gsap.ticker.lagSmoothing(500, 33); lenis.destroy(); window.lenis = null; };
+});
+</script>
+<script data-8b-part="motion">
+const blurOK = () => matchMedia('(min-width: 1024px) and (hover: hover)').matches;
+const effects = {
+  streak(element, vars = {}) {
+    const dir = vars.dir || (element.dataset.from === 'left' ? -1 : 1);
+    return gsap.timeline(vars.timeline)
+      .fromTo(element, { x: () => dir * Math.min(innerWidth * .22, 320), skewX: -20 * dir, scaleX: 1.15, transformOrigin: dir > 0 ? '100% 50%' : '0% 50%' },
+        { x: 0, skewX: 0, scaleX: 1, duration: 1, ease: vars.ease || 'expo.out', immediateRender: true }, 0)
+      .fromTo(element, { opacity: 0 }, { opacity: 1, duration: .35, ease: 'none', immediateRender: true }, 0);
+  },
+  focus(element, vars = {}) {
+    const blur = blurOK();
+    return gsap.timeline(vars.timeline)
+      .fromTo(element, { scale: 1.14, filter: blur ? 'blur(14px)' : 'none' },
+        { scale: 1, filter: blur ? 'blur(0px)' : 'none', duration: 1.2, ease: 'power3.out', immediateRender: true, clearProps: blur ? 'filter' : '' });
+  },
+  rise(element, vars = {}) {
+    return gsap.timeline(vars.timeline)
+      .fromTo(element.children, { y: 32, opacity: 0 }, { y: 0, opacity: 1, duration: .8, stagger: .09, ease: 'power3.out', immediateRender: true });
+  },
+  orbit(element, vars = {}) {
+    const circles = element.querySelectorAll('circle, ellipse');
+    return gsap.timeline(vars.timeline)
+      .fromTo(element, { rotation: -24 }, { rotation: 24, duration: 1, ease: 'none', immediateRender: true }, 0)
+      .fromTo(circles, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .45, stagger: .05, ease: 'power2.out', immediateRender: true }, 0);
+  }
+};
+const bindings = {
+  streak: element => ({ trigger: element, start: 'top 88%', once: true }),
+  focus: element => ({ trigger: element, start: 'top 85%', once: true }),
+  rise: element => ({ trigger: element, start: 'top 86%', once: true }),
+  orbit: element => ({ trigger: element, start: 'top bottom', end: 'bottom top', scrub: true })
+};
+document.querySelectorAll('[data-8b-section]').forEach(section => {
+  Object.keys(bindings).forEach(name => {
+    const elements = section.querySelectorAll(`[data-8b-motion~="${name}"]`);
+    if (!elements.length) return;
+    const id = `effect:${name}:${section.id}`;
+    queueMotion(() => gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      elements.forEach((element, index) => ScrollTrigger.create({ id: `${id}:${index}`, ...bindings[name](element), animation: effects[name](element) }));
+    }), { first: section.getBoundingClientRect().top < innerHeight, id });
+  });
+});
+</script>
+<script data-8b-part="scene:opening">
+queueMotion(() => {
+  gsap.matchMedia().add({ motion: '(prefers-reduced-motion: no-preference)', blur: '(min-width: 1024px) and (hover: hover)' }, context => {
+    if (!context.conditions.motion) return;
+    const section = document.getElementById('opening');
+    const q = selector => section.querySelector(selector);
+    const vw = f => () => innerWidth * f;
+    const timeline = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
+      id: 'opening', trigger: section, start: 'top top', end: () => '+=' + q('.op-s1').offsetHeight, scrub: true, invalidateOnRefresh: true
+    }});
+    timeline
+      .to(q('.op-line--1'), { x: vw(-.6), skewX: 24, scaleX: 1.25, transformOrigin: '100% 50%', duration: .7, ease: 'power1.in' }, 0)
+      .to(q('.op-line--2'), { x: vw(.55), skewX: -24, scaleX: 1.25, transformOrigin: '0% 50%', duration: .66, ease: 'power1.in' }, .03)
+      .to(q('.op-line--3'), { x: vw(-.75), skewX: 24, scaleX: 1.25, transformOrigin: '100% 50%', duration: .62, ease: 'power1.in' }, .06)
+      .to(section.querySelectorAll('.op-line'), { opacity: 0, duration: .2, ease: 'none' }, .5)
+      .to(q('.op-meta'), { y: -40, opacity: 0, duration: .35 }, 0)
+      .to(q('.op-photo'), { scale: 1.3, xPercent: -6, filter: context.conditions.blur ? 'blur(10px)' : 'none', duration: 1 }, 0)
+      .to(q('.op-ring'), { opacity: 0, duration: .5 }, 0)
+      .to(q('.op-slide'), { scale: .8, yPercent: -4, xPercent: 6, duration: 1, ease: 'power1.in' }, 0)
+      .to(q('.op-dim'), { opacity: .78, duration: 1 }, 0)
+      .to(q('.op-ground'), { opacity: 0, duration: 1 }, 0)
+      .fromTo(q('.op-card'), { x: vw(.08), rotation: 2.5 }, { x: 0, rotation: 0, duration: 1, ease: 'power2.out' }, 0)
+      .fromTo(q('.op-title2'), { x: vw(.35), skewX: -24, scaleX: 1.3, transformOrigin: '0% 50%' }, { x: 0, skewX: 0, scaleX: 1, duration: .8, ease: 'expo.out' }, .2)
+      .fromTo(q('.op-orb'), { x: vw(.6), rotation: 300, scale: .4 }, { x: 0, rotation: 0, scale: 1, duration: 1, ease: 'power3.out' }, 0);
+  });
+}, { first: true, id: 'opening' });
+</script>
+<script data-8b-part="section-script:contact">
+(() => {
+  const form = document.querySelector('#contact .ct-form');
+  if (!form) return;
+  const status = form.querySelector('.ct-status');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const ok = form.checkValidity();
+    status.textContent = ok ? status.dataset.ok : status.dataset.error;
+    if (ok) {
+      status.style.color = '#15803d';
+      form.reset();
+    } else {
+      status.style.color = 'var(--color-7)';
+    }
+  });
+})();
+</script>
+<script data-8b-part="scene:method">
+queueMotion(() => {
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const section = document.getElementById('method');
+    if (!section) return;
+    const timeline = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
+      id: 'method', trigger: section.querySelector('.mt-title'), start: 'top 92%', end: 'top 32%', scrub: true, invalidateOnRefresh: true
+    }});
+    section.querySelectorAll('.mt-gap').forEach((gap, index) => {
+      const chip = gap.querySelector('.mt-chip');
+      const after = gap.parentElement.querySelector('.mt-after');
+      const at = index * .16;
+      if (after) timeline.fromTo(after, { x: () => -gap.offsetWidth }, { x: 0, duration: .45, ease: 'power2.out' }, at);
+      timeline.fromTo(chip, { x: () => -gap.offsetWidth * 1.5, y: () => -innerHeight * .28, rotation: -300, scale: .45 },
+        { x: 0, y: 0, rotation: 0, scale: 1, duration: .7, ease: 'power2.inOut' }, at + .04);
+    });
+  });
+});
+</script>
+<script data-8b-part="scene:disciplines">
+queueMotion(() => {
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const section = document.getElementById('disciplines');
+    if (!section) return;
+    const grid = section.querySelector('.ds-grid');
+    const tiles = [...grid.querySelectorAll('.ds-tile')];
+    const tilt = [-8, 5, -3, 9, -6, 3, -10, 6];
+    const toCentre = (tile, axis) => axis === 'x'
+      ? grid.clientWidth / 2 - (tile.offsetLeft + tile.offsetWidth / 2)
+      : Math.min(grid.clientHeight, innerHeight * .9) / 2 - (tile.offsetTop + tile.offsetHeight / 2);
+    const timeline = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
+      id: 'disciplines', trigger: grid, start: 'top 88%', end: () => grid.offsetHeight > innerHeight ? 'top 2%' : grid.offsetHeight > innerHeight * .8 ? 'top 38%' : 'center 52%', scrub: true, invalidateOnRefresh: true
+    }});
+    gsap.set(tiles, { zIndex: index => tiles.length - index });
+    tiles.forEach((tile, index) => {
+      timeline.fromTo(tile, {
+        x: () => toCentre(tile, 'x'), y: () => toCentre(tile, 'y'), rotation: tilt[index % tilt.length],
+        scale: () => Math.min(1, 210 / tile.offsetWidth, 240 / tile.offsetHeight)
+      }, { x: 0, y: 0, rotation: 0, scale: 1, duration: .5, ease: 'power2.inOut' }, index * .07);
+    });
+  });
+});
+</script>
+<script data-8b-part="scene:lab">
+queueMotion(() => {
+  gsap.matchMedia().add({ motion: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 861px)' }, context => {
+    if (!context.conditions.motion) return;
+    const section = document.getElementById('lab');
+    if (!section) return;
+    const stage = section.querySelector('.lb-stage');
+    const notes = [...section.querySelectorAll('.lb-note')];
+    const timeline = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
+      id: 'lab', trigger: stage, start: 'top 88%', end: 'center 55%', scrub: true, invalidateOnRefresh: true
+    }});
+    timeline
+      .fromTo(section.querySelector('.lb-lens'), { clipPath: 'circle(7% at 50% 50%)' }, { clipPath: 'circle(50% at 50% 50%)', duration: 1, ease: 'power2.inOut' }, 0)
+      .fromTo(section.querySelector('.lb-lens img'), { scale: 1.5 }, { scale: 1, duration: 1, ease: 'power2.out' }, 0)
+      .fromTo(section.querySelector('.lb-ring'), { rotation: -140, transformOrigin: '50% 50%' }, { rotation: 0, duration: 1, ease: 'power2.out' }, 0)
+      .fromTo(section.querySelector('.lb-ring circle'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .6 }, 0);
+    if (context.conditions.wide) {
+      notes.forEach((note, index) => {
+        const angle = parseFloat(note.style.getPropertyValue('--a')) || 0;
+        timeline.fromTo(note, { '--a': '-90deg', opacity: 0 }, { '--a': `${angle}deg`, opacity: 1, duration: .7, ease: 'power2.out' }, .2 + index * .06);
+      });
+    } else {
+      timeline.fromTo(notes, { x: 48, opacity: 0 }, { x: 0, opacity: 1, duration: .45, stagger: .08, ease: 'power2.out' }, .45);
+    }
+  });
+});
+</script>
+<script data-8b-part="scene:week">
+queueMotion(() => {
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const section = document.getElementById('week');
+    if (!section) return;
+    const stage = section.querySelector('.wk-stage');
+    const view = section.querySelector('.wk-view');
+    const track = section.querySelector('.wk-track');
+    section.setAttribute('data-scrubbed', '');
+    const distance = () => {
+      const pad = parseFloat(getComputedStyle(view).paddingLeft) || 0;
+      return Math.max(0, track.offsetWidth - (view.clientWidth - pad * 2));
+    };
+    const measure = () => section.style.setProperty('--wk-height', `${stage.offsetHeight + distance()}px`);
+    measure();
+    ScrollTrigger.addEventListener('refreshInit', measure);
+    const skewTo = gsap.quickTo(track, 'skewX', { duration: .45, ease: 'power3.out' });
+    const settle = gsap.delayedCall(.14, () => skewTo(0)).pause();
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
+      id: 'week', trigger: section, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true,
+      onUpdate: self => { skewTo(gsap.utils.clamp(-9, 9, self.getVelocity() / -260)); settle.restart(true); }
+    }})
+      .to(track, { x: () => -distance(), duration: 1 }, 0)
+      .fromTo(section.querySelector('.wk-progress span'), { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0);
+    return () => {
+      ScrollTrigger.removeEventListener('refreshInit', measure);
+      section.style.removeProperty('--wk-height');
+      section.removeAttribute('data-scrubbed');
+    };
+  });
+});
+</script>
+<script data-8b-part="scene:recovery">
+queueMotion(() => {
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const section = document.getElementById('recovery');
+    if (!section) return;
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
+      id: 'recovery', trigger: section.querySelector('.rc-window'), start: 'top 92%', end: 'center 50%', scrub: true
+    }})
+      .fromTo(section.querySelector('.rc-sun'), { yPercent: -110, scale: .8 }, { yPercent: 0, scale: 1, duration: 1, ease: 'power1.inOut' }, 0)
+      .fromTo(section.querySelector('.rc-cool'), { opacity: 0 }, { opacity: 1, duration: 1 }, 0)
+      .fromTo(section.querySelector('.rc-sea img'), { yPercent: -5, scale: 1.12 }, { yPercent: 0, scale: 1, duration: 1 }, 0);
+  });
+});
+</script>
+<script data-8b-part="scene:faq">
+queueMotion(() => {
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const section = document.getElementById('faq');
+    if (!section) return;
+    const rail = section.querySelector('.fq-rail');
+    const ball = section.querySelector('.fq-ball');
+    const travel = () => Math.max(0, rail.clientHeight - ball.offsetHeight);
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
+      id: 'faq', trigger: section.querySelector('.fq-list'), start: 'top 72%', end: 'bottom 72%', scrub: .5, invalidateOnRefresh: true
+    }})
+      .fromTo(ball, { y: 0, rotation: 0 }, { y: travel, rotation: () => travel() / (Math.PI * ball.offsetWidth) * 360, duration: 1 });
+    const items = section.querySelectorAll('.fq-item');
+    const onToggle = () => refreshScroll();
+    items.forEach(item => item.addEventListener('toggle', onToggle));
+    return () => items.forEach(item => item.removeEventListener('toggle', onToggle));
+  });
+});
+</script>
+<script data-8b-part="scene:contact">
+queueMotion(() => {
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const section = document.getElementById('contact');
+    if (!section) return;
+    const run = section.querySelector('.ct-run');
+    const title = section.querySelector('.ct-title');
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
+      id: 'contact', trigger: run, start: 'top 92%', end: 'top 38%', scrub: true, invalidateOnRefresh: true
+    }})
+      .fromTo(section.querySelector('.ct-line'), { scaleX: () => title.offsetWidth / run.clientWidth }, { scaleX: 1, duration: 1, ease: 'power2.inOut' }, 0)
+      .fromTo(title, { x: () => -(run.clientWidth - title.offsetWidth), skewX: -16 }, { x: 0, skewX: 0, duration: 1, ease: 'power2.inOut' }, 0);
+  });
+});
+</script>
 </body>
 </html>
